@@ -36,7 +36,51 @@ public:
 private:
 	int logLevel_;
 	loger(){}
-}
- 
+};
+
+#define LOG_INFO(logmsgFormat, ...) \
+        do\
+       {\
+               loger &loger = loger::instance();\
+               loger.setlogLevel(INFO);\
+               char buf[1024] = {0};\
+               snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
+               loger.log(buf);\
+        }while(0)\
+
+#define LOG_ERROR(logmsgFormat, ...) \
+        do\
+        {\
+               loger &loger = loger::instance();\
+               loger.setlogLevel(ERROR);\
+               char buf[1024] = {0};\
+               snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
+               loger.log(buf);\
+        }while(0)\
+
+#define LOG_FATAL(logmsgFormat, ...) \
+        do\
+        {\
+               loger &loger = loger::instance();\
+               loger.setlogLevel(FATAL);\
+               char buf[1024] = {0};\
+               snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
+               loger.log(buf);\
+        }while(0)\
+   
+#ifdef OUTPUT_DEBUG
+#define LOG_DEBUG(logmsgFormat, ...) \
+        do\
+        {\
+               loger &loger = loger::instance();\
+               loger.setlogLevel(DEBUG);\
+               char buf[1024] = {0};\
+               snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
+               loger.log(buf);\
+        }while(0)\
+
+#else
+#define LOG_DEBUG(logmsgFormat, ...)
+#endif 
 
 #endif

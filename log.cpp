@@ -1,56 +1,11 @@
 #include "log.h"
+#include "timestamp.h"
 
 #include <iostream>
 
-#define LOG_INFO(logmsgFormat, ...) \
-	do\
-	{\
-		loger &loger = loger::include();\
-		loger.setlogLevel(INFO);\
-		char buf[1024] = {0};\
-		snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
-		loger.loger(buf);\
-	}while(0)\
-
-#define LOG_ERROR(logmsgFormat, ...) \
-        do\
-        {\
-               loger &loger = loger::include();\
-               loger.setlogLevel(ERROR);\
-                 char buf[1024] = {0};\
-                snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
-                loger.loger(buf);\
-        }while(0)\   
-
-#define LOG_FATAL(logmsgFormat, ...) \
-        do\
-        {\
-               loger &loger = loger::include();\
-               loger.setlogLevel(FATAL);\
-                 char buf[1024] = {0};\
-                snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
-                loger.loger(buf);\
-        }while(0)\
-   
-#ifdef OUTPUT_DEBUG
-#define LOG_DEBUG(logmsgFormat, ...) \
-        do\
-        {\
-               loger &loger = loger::include();\
-               loger.setlogLevel(DEBUG);\
-                 char buf[1024] = {0};\
-                snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
-                loger.loger(buf);\
-        }while(0)\   
-
-#else
-#define LOG_DEBUG(logmsgFormat, ...)
-#endif
-
-
 //单例模式
 //只有一个对象，全局共用，线程安全，不会重复创建！
-loger& loger::include()
+loger& loger::instance()
 {
 	static loger loger;
 	return loger;
@@ -72,7 +27,7 @@ void loger::log(std::string msg)
 
 	case ERROR:
 		std::cout << "{ERROR}";
-		break
+		break;
 
 	case FATAL:
 		std::cout << "[FATAL]";
@@ -83,8 +38,8 @@ void loger::log(std::string msg)
 		break;
 
 	default:
-		break
-	}	
+		break;
+	};	
 	
-	std::cout << "print time" << " : " << msg <<std::endl;  
+	std::cout << Timestamp::now().toString() << " : " << msg <<std::endl;  
 }

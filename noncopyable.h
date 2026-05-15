@@ -16,7 +16,7 @@ protected:
 	Noncopyable() = default;
 	~Noncopyable() = default;
 	
-}
+};
 
 
 
