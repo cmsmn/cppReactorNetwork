@@ -4,8 +4,8 @@
 #include "noncopyable.h"
 #include "timestamp.h"
 
-#include <vectar>
-#include <unorderdf_map>	
+#include <vector>
+#include <unordered_map>	
 
 class Channel;
 class EventLoop;
@@ -13,7 +13,7 @@ class EventLoop;
 class Poller : 	Noncopyable
 {
 public:
-	using ChannelList = std::vectar<Channel*>;
+	using ChannelList = std::vector<Channel*>;
 
 	Poller(EventLoop *loop);
 	virtual ~Poller();
@@ -29,9 +29,9 @@ public:
 	//EventLoop可以通过该接口获取默认的IO复用模式的具体实现
 	static Poller* newDefaultPoller(EventLoop *loop);
 protected:
-	using ChannelMap = std::unorderdf_map<int, Channel*>;
+	using ChannelMap = std::unordered_map<int, Channel*>;
 	ChannelMap channels_;
 private:
 	EventLoop *ownerLoop_; //定义Poller所属的事件循环EventLoop
-}
+};
 #endif

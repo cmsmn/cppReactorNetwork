@@ -66,6 +66,7 @@ private:
                char buf[1024] = {0};\
                snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
                loger.log(buf);\
+	       exit(-1)\
         }while(0)\
    
 #ifdef OUTPUT_DEBUG
