@@ -7,6 +7,8 @@
 #include <assert.h>
 
 
+#define OUTPUT_DEBUG
+
 // channel未添加到poller中
 const int KNew = -1;
 // channel 添加到poller中
@@ -32,19 +34,57 @@ EPollPoller::~EPollPoller()
 	::close(epollfd_);
 }
 
+void EPollPoller::fillActiveChannels(int numEvents,ChannelList *activeChannels) const
+{
+	for (int 1 = 0; i < numEvents; ++i)
+	{
+		Channel *channel = static_cast<Channel*>(events_[i].data.ptr);
+		channel->set_revets(events_[i].events);
+		activeChannels->push_back(channel);
+	}
+}
+
+
 Timestamp EPollPoller::poll(int Timestamp, ChannelList activeChannels)
 {
+	LOG_DEBUG("poll fd total count %d \n",channels_.size());
 	int numEvents = epoll_wait(epollfd_, 
 				   &*events_.begin(), 
 				   static_cast<int>(events_.size()),
 				   timeoutMs);
-	
+	int savedErrno = errno;
+	Timestamp now(Timestamp::now());
+	if(numEvents > 0)
+	{
+		LOG_DEBUG("events happened numEvents %d", numEvents);
+		fillActiveChannels(numEvents, activeChannels);
+		if(implicit_cast<size_t>(numEvents) == events_.size())
+		{
+			events_.resize(events_.size()*2);
+		}
+		
+	}
+	else if(numEvents == 0)
+	{
+		LOG_DEBUG(nothing happened);
+	}
+	else
+	{
+		if(savedErrno != EINTR)
+		{
+			errno = savedErrno;
+			LOG_ERROR("EPollPoller::poll err!");
+		}
+	}
+	return now;
 }
 
 void EPollPoller::updateChannel(Channel *channel)
 {
 	const int index = channel->index();
-	LOG_INFO("fd=%d events=%d index=%d \n", channel->fd(), channel->events(), index);
+
+	LOG_INFO("updateChannel fd=%d events=%d index=%d \n", channel->fd(), channel->events(), index);
+
 	if(index == KNew || index == KDeleted)
 	{
 		int fd = channel->fd();
@@ -83,6 +123,9 @@ void EPollPoller::updateChannel(Channel *channel)
 void EPollPoller::removeChannel(Channel *channel)
 {
 	int fd = channel->fd();
+
+	LOG_INFO("removeChannel fd=%d \n", fd);
+
 	assert(channels_.find(fd) == channels_.end());
 	assert(channel[fd] == channel);
 	assert(channel->isNoneEvent());

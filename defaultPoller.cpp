@@ -1,4 +1,5 @@
 #include "poller.h"
+#include "epollPolleri.h"
 
 #include <stdlib.h>
 
@@ -10,6 +11,7 @@ Poller* Poller::newDefaultPoller(EventLoop* loop)
   	}
   	else
   	{
-    		return NULL;//new EPollPoller(loop);
+		
+    		return new EPollPoller(loop);
   	}
 }
