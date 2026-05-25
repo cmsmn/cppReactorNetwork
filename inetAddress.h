@@ -19,8 +19,10 @@ public:
 	
 	const struct sockaddr* getSockAddr() const 
 	{
-		return reinterpret_cast<const struct sockaddr*>(&this->addr_);
+		return reinterpret_cast<const struct sockaddr*>(&addr_);
 	}; 
+
+	void setSockAddrInet(const struct sockaddr_in &addr){  addr_ = addr; }
 	
 	std::string toIp() const;
 	std::string toIpPort() const;

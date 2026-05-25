@@ -8,7 +8,7 @@ const int Channel::kNoneEvent = 0;
 const int Channel::kWriteEvent = POLLOUT;
 const int Channel::kReadEvent = POLLIN | POLLPRI;
 
-Channel::Channel(Eventloop *loop, int fd)
+Channel::Channel(EventLoop *loop, int fd)
 	:loop_(loop_)
 	,fd_(fd)
 	,events_(0)
@@ -37,14 +37,14 @@ void Channel::tie(const std::shared_ptr<void> &obj)
 //update负责在poller里面更改fd对应的事件epoll_ctl
 void Channel::update()
 {
-	//通过Channel所属的Eventloop调用poller方法注册events事件
-	//loop_->updateChannel(this);
+	//通过Channel所属的EventLoop调用poller方法注册events事件
+	loop_->updateChannel(this);
 }
 
-//在Channel所属的Eventloop 中 把当下的Channel删除
+//在Channel所属的EventLoop 中 把当下的Channel删除
 void Channel::remove()
 {
-	//loop_->removeChannel(this);
+	loop_->removeChannel(this);
 }
 
 

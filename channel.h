@@ -7,7 +7,7 @@
 #include <functional>
 #include <memory>
 
-class Eventloop;
+class EventLoop;
 
 //封装了sockfd和其感兴趣的event 如EPOLLIN EPOLLOUT事件
 //还绑定了poller返回具体的事件
@@ -19,7 +19,7 @@ public:
 	using EventCallback = std::function<void()>;
 	using ReadEventCallback = std::function<void(Timestamp)>;
 	
-	Channel(Eventloop *loop, int fd);
+	Channel(EventLoop *loop, int fd);
 	~Channel();
 	
 	//fd 得到poller通知后 处理事件的句柄
@@ -53,7 +53,7 @@ public:
 	int index() { return index_; }
 	void set_index(int idx) { index_ = idx; }
 
-	Eventloop* ownerLoop() const { return loop_; }
+	EventLoop* ownerLoop() const { return loop_; }
 	void remove();
 private:
 	void update();
@@ -63,7 +63,7 @@ private:
 	static const int kReadEvent;
 	static const int kWriteEvent;
 	
-	Eventloop *loop_;//事件循环
+	EventLoop *loop_;//事件循环
 	const int fd_;//poller监听的对象
 	int events_;//注册fd感兴趣的事件
 	int revents_;//poller返回具体发生的事件

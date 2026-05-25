@@ -7,9 +7,11 @@
 #include <fcntl.h>
 #include <sys/eventfd.h>
 #include <error.h>
+#include <memory>
+#include <cassert>
 
-//防止一个线程创建多个EvetLoop
-__thread EvetLoop *t_loopInThisThread = nullptr;
+//防止一个线程创建多个EventLoop
+__thread EventLoop *t_loopInThisThread = nullptr;
 
 //定义默认的 poller IO复用接口超时时间
 const int KPollTimeMs = 10000;
@@ -28,7 +30,7 @@ int createEventfd()
 }
 
 //构造函数
-EvetLoop::EvetLoop()
+EventLoop::EventLoop()
 	:looping_(false)
 	,quit_(false)
 	,callingPendingFunctors_(false)
@@ -55,7 +57,7 @@ EvetLoop::EvetLoop()
 	wakeupChannel_->enableReading();
 }
 
-EvetLoop::~EvetLoop()
+EventLoop::~EventLoop()
 {
 	LOG_DEBUG("EventLoop %p of thread  %d destructs in thread %d"
 		, this, threadId_, CurrentThread::tid());
@@ -65,7 +67,7 @@ EvetLoop::~EvetLoop()
 	t_loopInThisThread = nullptr;
 }
 
-void EvetLoop::handleRead()
+void EventLoop::handleRead()
 {
 	uint64_t one = 1;
 	ssize_t n = ::read(wakeupFd_, &one, sizeof(one));
@@ -85,7 +87,7 @@ void  EventLoop::loop()
 	while(!quit_)
 	{
 		activeChannels_.clear();
-		pollReturnTime_ = poller_->loop(KPollTimeMs, &activeChannels_);
+		pollReturnTime_ = poller_->poll(KPollTimeMs, &activeChannels_);
 		for(std::vector<Channel*>::iterator it = activeChannels_.begin();
 			it != activeChannels_.end(); ++it)
 		{
@@ -93,7 +95,7 @@ void  EventLoop::loop()
 			currentActiveChannel_ = channel;
 			// poller监听那些channel发生事件 然后上报给EventLoop
 			// 通知channel处理事件
-			currentActiveChannel_->handleEvent(pollReturnTime);
+			currentActiveChannel_->handleEvent(pollReturnTime_);
 		}
 		//执行当前EventLoop事件需要处理的回调操作
 		//io线程就是 mainloop 收到连接 需要将链接分发给 subloop
@@ -111,3 +113,75 @@ void EventLoop::quit()
 		wakeup();
 	}
 }
+
+
+void EventLoop::runInLoop(Functor cb)
+{
+	if(isInloopThread()) //在当前loop线程执行cb
+	{
+		cb();
+	}
+	else //不在当前线程执行 cb  就需要唤醒loop所在线程 执行cb
+	{
+		queueInLoop(std::move(cb));
+	}
+}
+
+void EventLoop::queueInLoop(Functor cb)
+{
+	{
+		std::unique_lock<std::mutex> lock(mutex_);
+		pendingFunctors_.emplace_back(cb);
+	}
+	
+	//唤醒响应需要执行上面回调操作的loop线程
+	if(!isInloopThread() || callingPendingFunctors_) 
+	{
+		wakeup(); //唤醒loop所在线程
+	}
+}
+
+//用来唤醒loop所在线程的 向wakeupFd_写一个数据
+//wakeChannel就发生读事件 当前loop线程就被唤醒
+void EventLoop::wakeup()
+{
+	uint64_t one = 1;
+	ssize_t n = ::write(wakeupFd_, &one, sizeof(one));
+	if(n != sizeof(one))
+	{
+		 LOG_ERROR("EventLoop::wakeup() writes  %d bytes instead of 8 \n", n);
+	}
+}
+
+void EventLoop::updateChannel(Channel *channel)
+{
+	poller_->updateChannel(channel);
+}
+
+void EventLoop::removeChannel(Channel *channel)
+{
+	poller_->removeChannel(channel);
+}
+
+bool EventLoop::hasChannel(Channel *channel)
+{
+	return poller_->hasChannel(channel);	
+}
+
+void EventLoop::doPendingFunctors()
+{
+ 	std::vector<Functor> functors;
+	callingPendingFunctors_ = true;
+	{
+		std::unique_lock<std::mutex> lock(mutex_);
+		functors.swap(pendingFunctors_);
+	}
+	
+	for(std::vector<Functor>::iterator it = functors.begin();
+		it != functors.end(); ++it)
+	{
+		(*it)(); //执行当前loop需要执行的回调操作
+	}
+	callingPendingFunctors_ = false;
+}
+

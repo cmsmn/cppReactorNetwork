@@ -40,7 +40,7 @@ private:
 
 #define LOG_INFO(logmsgFormat, ...) \
         do\
-       {\
+        {\
                loger &loger = loger::instance();\
                loger.setlogLevel(INFO);\
                char buf[1024] = {0};\
@@ -66,7 +66,7 @@ private:
                char buf[1024] = {0};\
                snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
                loger.log(buf);\
-	       exit(-1)\
+	       exit(-1);\
         }while(0)\
    
 #ifdef OUTPUT_DEBUG

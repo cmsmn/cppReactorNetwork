@@ -6,20 +6,21 @@
 #include "currentThread.h"
 
 #include <functional>
-#include <vertor>
+#include <vector>
 #include <atomic>
 #include <mutex>
+#include <memory>
 
 class Channel;
 class Poller;
 
-class Eventloop : noncopyable
+class EventLoop : Noncopyable
 {
 public:
 	using Functor = std::function<void()>;
 	
-	Eventloop();
-	~Eventloop();
+	EventLoop();
+	~EventLoop();
 
 	//开启事件循环
 	void loop();
@@ -29,7 +30,7 @@ public:
 	Timestamp pollReturnTime() const { return pollReturnTime_; }
 	
 	//在当前loop中执行
-	viod runInLoop(Functor cb);
+	void runInLoop(Functor cb);
 	//把cb放入队列中 唤醒loop所在的线程 执行cb
 	void queueInLoop(Functor cb);
 
@@ -48,11 +49,11 @@ private:
 	void handleRead();//wake up
 	void doPendingFunctors();//执行回调
 	
-	using ChannelList = std::vertor<Channel*>;
+	using ChannelList = std::vector<Channel*>;
 
 	std::atomic<bool> looping_; //原子操作的布尔型 通过CAS实现
 	std::atomic<bool> quit_; //	
-	const pid_t threadId_ //当前进程loop所在的线程id
+	const pid_t threadId_ ;//当前进程loop所在的线程id
 	Timestamp pollReturnTime_; //poller返回的事件channel的时间点
 	std::unique_ptr<Poller> poller_;
 	
@@ -60,7 +61,7 @@ private:
 	//通过轮寻算法选择一个subloop
 	//通过该成员唤醒subloop处理 channel
 	int wakeupFd_;
-	std:;unique_ptr<Channel> wakeupChannel_;
+	std::unique_ptr<Channel> wakeupChannel_;
 
 	ChannelList activeChannels_;
 	Channel *currentActiveChannel_;
@@ -68,6 +69,6 @@ private:
 	std::atomic<bool> callingPendingFunctors_;//标识当前loop是否有需要执行的回调操作
 	std::vector<Functor> pendingFunctors_;//存储loop需要执行的所有回调操作
 	std::mutex mutex_;//互斥锁用来保护上面的vector的线程安全操作 
-}
+};
 
 #endif
