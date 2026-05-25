@@ -5,7 +5,7 @@
 #include <cstring>
 #include <arpa/inet.h>
 
-Inetaddress::Inetaddress(uint16_t port)
+InetAddress::InetAddress(uint16_t port) 
 {
 	bzero(&addr_, sizeof(addr_));
         addr_.sin_family = AF_INET ; 
@@ -13,7 +13,7 @@ Inetaddress::Inetaddress(uint16_t port)
         addr_.sin_addr.s_addr = htonl(INADDR_ANY) ;
 }
 
-Inetaddress::Inetaddress(const std::string &ip, uint16_t port)
+InetAddress::InetAddress(const std::string &ip, uint16_t port)
 {
 	addr_.sin_family = AF_INET ;
 	addr_.sin_port = htons(port) ;	
@@ -23,7 +23,7 @@ Inetaddress::Inetaddress(const std::string &ip, uint16_t port)
 	}
 }
 
-std::string Inetaddress::toIp() const
+std::string InetAddress::toIp() const
 {
 	char buf[16] = {0};
 	const char* result = ::inet_ntop(AF_INET, &addr_.sin_addr.s_addr, buf, sizeof(buf));
@@ -34,7 +34,7 @@ std::string Inetaddress::toIp() const
 	return buf;
 }
 
-std::string Inetaddress::toIpPort() const
+std::string InetAddress::toIpPort() const
 {
 	char buf[64] = {0};
 	const char* result = ::inet_ntop(AF_INET, &addr_.sin_addr.s_addr, buf, sizeof(buf));
@@ -48,7 +48,7 @@ std::string Inetaddress::toIpPort() const
 	return buf;
 }
 
-uint16_t Inetaddress::toPort() const
+uint16_t InetAddress::toPort() const
 {
 	return ntohs(addr_.sin_port);
 }

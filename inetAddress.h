@@ -7,13 +7,13 @@
 #include <string>
 
 
-class Inetaddress : Noncopyable
+class InetAddress : Noncopyable
 {
 public:
 	
-	explicit Inetaddress(uint16_t port);
-	Inetaddress(const std::string &ip, uint16_t port);	
-	explicit Inetaddress(const std::string &ip, sockaddr_in& addr)
+	explicit InetAddress(uint16_t port = 0);
+	InetAddress(const std::string &ip, uint16_t port);	
+	explicit InetAddress(const std::string &ip, sockaddr_in& addr)
 		:addr_(addr)
 	{}
 	

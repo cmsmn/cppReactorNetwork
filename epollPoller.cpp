@@ -1,10 +1,12 @@
 #include "epollPoller.h"
 #include "log.h"
-
+#include "channel.h"
 
 #include <sys/epoll.h>
 #include <errno.h>
 #include <assert.h>
+#include <unistd.h>
+#include <string.h>
 
 
 #define OUTPUT_DEBUG
@@ -36,16 +38,16 @@ EPollPoller::~EPollPoller()
 
 void EPollPoller::fillActiveChannels(int numEvents,ChannelList *activeChannels) const
 {
-	for (int 1 = 0; i < numEvents; ++i)
+	for (int i = 0; i < numEvents; ++i)
 	{
 		Channel *channel = static_cast<Channel*>(events_[i].data.ptr);
-		channel->set_revets(events_[i].events);
+		channel->set_revents(events_[i].events);
 		activeChannels->push_back(channel);
 	}
 }
 
 
-Timestamp EPollPoller::poll(int Timestamp, ChannelList activeChannels)
+Timestamp EPollPoller::poll(int timeoutMs, ChannelList *activeChannels)
 {
 	LOG_DEBUG("poll fd total count %d \n",channels_.size());
 	int numEvents = epoll_wait(epollfd_, 
@@ -58,7 +60,7 @@ Timestamp EPollPoller::poll(int Timestamp, ChannelList activeChannels)
 	{
 		LOG_DEBUG("events happened numEvents %d", numEvents);
 		fillActiveChannels(numEvents, activeChannels);
-		if(implicit_cast<size_t>(numEvents) == events_.size())
+		if(static_cast<size_t>(numEvents) == events_.size())
 		{
 			events_.resize(events_.size()*2);
 		}
@@ -105,7 +107,7 @@ void EPollPoller::updateChannel(Channel *channel)
 	{
 		int fd = channel->fd();
 		(void)fd;
-		assert(channel_.find(fd) != channels_.end());
+		assert(channels_.find(fd) != channels_.end());
 		assert(channels_[fd] == channel);
 		assert(index == KAdded);
 		if(channel->isNoneEvent())
@@ -127,14 +129,14 @@ void EPollPoller::removeChannel(Channel *channel)
 	LOG_INFO("removeChannel fd=%d \n", fd);
 
 	assert(channels_.find(fd) == channels_.end());
-	assert(channel[fd] == channel);
+	assert(channels_[fd] == channel);
 	assert(channel->isNoneEvent());
 	int index = channel->index();
 	assert(index == KAdded || index == KDeleted);
-	size_t n = channel_.erase(fd);
+	size_t n = channels_.erase(fd);
 	(void)n;
 	assert(n == 1);
-`	if(index == KAdded)
+	if(index == KAdded)
 	{
 		update(EPOLL_CTL_DEL, channel);
 	}	
@@ -147,7 +149,7 @@ void EPollPoller::update(int operation, Channel* channel)
 	struct epoll_event event;
 	memset(&event, 0, sizeof(event));
 	event.events = channel->events();
-	events.data.ptr = channel;
+	event.data.ptr = channel;
 	int fd = channel->fd();
 	if(::epoll_ctl(epollfd_, operation, fd, &event) < 0)
 	{
@@ -157,7 +159,7 @@ void EPollPoller::update(int operation, Channel* channel)
 		}
 		else
 		{
-			LOG_FATAL(("epoll_ctl Node registration epoll failed fd=%d", fd);
+			LOG_FATAL("epoll_ctl Node registration epoll failed fd=%d", fd);
 		}
 	}
 }

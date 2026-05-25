@@ -1,5 +1,6 @@
 #include "channel.h"
 #include "log.h"
+#include "eventLoop.h"
 
 #include <sys/epoll.h>
 #include <poll.h>

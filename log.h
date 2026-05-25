@@ -68,7 +68,23 @@ private:
                loger.log(buf);\
 	       exit(-1);\
         }while(0)\
-   
+
+
+
+#define CHECK_NOTNULL(val) \
+	CheckNotNull(__FILE__, __LINE__, " ' "#val" ' Must be non NULL", (val))
+template <typename T>
+T* CheckNotNull(const char* file, int line, const char* names, T* ptr)
+{
+        if(ptr == NULL)
+        {
+                LOG_FATAL("file:%s line:%d names:%s \n", file, line, names);
+        }
+        return ptr;
+}
+
+
+ 
 #ifdef OUTPUT_DEBUG
 #define LOG_DEBUG(logmsgFormat, ...) \
         do\
