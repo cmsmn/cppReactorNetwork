@@ -1,13 +1,12 @@
 #ifndef INETADDRESS
 #define INETADDRESS	
 
-#include "noncopyable.h"
 
 #include <netinet/in.h>
 #include <string>
 
 
-class InetAddress : Noncopyable
+class InetAddress
 {
 public:
 	

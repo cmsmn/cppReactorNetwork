@@ -118,7 +118,7 @@ private:
 	size_t readerIndex_;
 	size_t writerIndex_;
 
-}
+};
 
 
 

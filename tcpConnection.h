@@ -12,7 +12,7 @@
 
 class Channel;
 class EventLoop;
-class Scoket;
+class Socket;
 
 
 //tcpSever -> Acceptor(新用户链接通过accept函数拿到connfd) -> 
@@ -24,7 +24,7 @@ public:
 	TcpConnection(EventLoop *loop, 
 		const std::string &name, 
 		int sockfd, 
-		const InetAddress &localAddr
+		const InetAddress &localAddr,
 		const InetAddress &peerAddr);
 
 	~TcpConnection();
@@ -66,19 +66,20 @@ public:
 	
 
 private:
-	enmu StateE { kDisconnected, kConnecting, kConnected, kDisconnecting };//表示链接的状态
+	enum StateE { kDisconnected, kConnecting, kConnected, kDisconnecting };//表示链接的状态
 	void handleRead(Timestamp receiveTime);	
 	void handleWrite();
 	void handleClose();
 	void handleError();	
 	
 	void sendInLoop(const void *message, size_t len);
-	void shtdown
+	void setState(StateE s){ state_ = s; }
+	void shutdownInLoop();
 
 
 	EventLoop* loop_; //这里不可能是baseloop 因为TcpConnection都是在subloop管理的
 	const std::string name_;
-	std::atomic<int> statE_;
+	std::atomic<int> state_;
 	bool reading_;
 
 	std::unique_ptr<Socket> socket_;
