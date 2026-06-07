@@ -1,6 +1,6 @@
 #include "eventLoopThreadPool.h"
 #include "eventLoopThread.h"
-
+#include "log.h"
 
 
 EventLoopThreadPool::EventLoopThreadPool(EventLoop* baseLoop,const std::string &nameArg)
@@ -10,7 +10,6 @@ EventLoopThreadPool::EventLoopThreadPool(EventLoop* baseLoop,const std::string &
 	,numThreads_(0)
 	,next_(0)
 {
-
 }
 
 EventLoopThreadPool::~EventLoopThreadPool()
@@ -28,7 +27,15 @@ void EventLoopThreadPool::start(const ThreadInitCallback &cb)
 		EventLoopThread* t = new EventLoopThread(cb, buf);
 		threads_.push_back(std::unique_ptr<EventLoopThread>(t));
 		//底层创建线程 绑定一个eventLoop 并返回loop的地址
-		loops_.push_back(t->startLoop());		
+		loops_.push_back(t->startLoop());
+		if(loops_[i] == nullptr)
+		{
+			LOG_FATAL("33 EventLoopThreadPool::start loops_[i] == nullptr \n");
+		}
+		else
+		{
+			LOG_INFO("33 EventLoopThreadPool::start yes \n");
+		}	
 	}
 	if(numThreads_ == 0)
 	{

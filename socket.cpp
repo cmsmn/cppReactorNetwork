@@ -38,9 +38,10 @@ void Socket::listen()
 int Socket::accept(InetAddress * peeraddr)
 {
 	struct sockaddr_in addr;
-	socklen_t len;
+	socklen_t len = sizeof(addr);
 	bzero(&addr, sizeof(sockaddr_in));
-	int connfd = ::accept(sockfd_, (struct sockaddr*)&addr, &len);
+	int connfd = ::accept4(sockfd_, (struct sockaddr*)&addr, &len,
+				SOCK_NONBLOCK | SOCK_CLOEXEC);
 	if(connfd >= 0)
 	{
 		peeraddr->setSockAddrInet(addr);

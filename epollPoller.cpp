@@ -68,7 +68,7 @@ Timestamp EPollPoller::poll(int timeoutMs, ChannelList *activeChannels)
 	}
 	else if(numEvents == 0)
 	{
-		LOG_DEBUG(nothing happened);
+		LOG_DEBUG("nothing happened");
 	}
 	else
 	{
@@ -128,7 +128,7 @@ void EPollPoller::removeChannel(Channel *channel)
 
 	LOG_INFO("removeChannel fd=%d \n", fd);
 
-	assert(channels_.find(fd) == channels_.end());
+	assert(channels_.find(fd) != channels_.end());
 	assert(channels_[fd] == channel);
 	assert(channel->isNoneEvent());
 	int index = channel->index();

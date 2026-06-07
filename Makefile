@@ -1,20 +1,35 @@
 # 基础配置
 CXX := g++
-CXXCOMMAND := -std=c++14 
+CXXCOMMAND := -std=c++14 -Wall -g 
+CXXCOMMAND += -DOUTPUT_DEBUG 
+
 
 #目录定义
 BUILD = build
+LIB = lib
+LIBNAME = myMuduo
 
 SRCS := $(wildcard ./*.cpp)
 OBJS := $(patsubst ./%.cpp, $(BUILD)/%.o, $(SRCS))
+STATLIB := $(LIB)/statbil$(LIBNAME).a 
 
-all:$(OBJS)
+#all最终目的为实现这个目的
+#会把所有的前置依赖实现
+all:$(STATLIB) 
 
 $(BUILD):
 	mkdir -p $@
 
+$(LIB):
+	mkdir -p $@
+
 $(BUILD)/%.o: ./%.cpp | $(BUILD)
-	$(CXX) $(CXXCOMMAND) -c $< -o $@
+	$(CXX) $(CXXCOMMAND) -c $< -o $@ -MMD -MP
+
+$(STATLIB): $(OBJS) | $(LIB)
+	ar rcs $@ $^
+
+-include $(BUILD)/*.d
  
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(BUILD) $(LIB)

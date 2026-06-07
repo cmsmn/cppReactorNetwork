@@ -15,7 +15,7 @@ EventLoopThread::~EventLoopThread()
 {
 	exiting_ = true;
 	if(loop_ != nullptr)
-	{thread_.start();
+	{
 		loop_->quit();
 		thread_.join();
 	}
@@ -27,7 +27,7 @@ EventLoop* EventLoopThread::startLoop()
 	EventLoop *loop = nullptr;
 	{
 		std::unique_lock<std::mutex> lock(mutex_);
-		while( loop_ = nullptr)
+		while(loop_ == nullptr)
 		{
 			cond_.wait(lock);
 		}

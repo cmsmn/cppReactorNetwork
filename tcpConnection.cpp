@@ -138,3 +138,134 @@ void TcpConnection::handleError()
                         name_.c_str(), err);
 }
 
+
+void TcpConnection::send(const std::string &buf)
+{
+	if(state_ == kConnected)
+	{
+		if(loop_->isInloopThread())
+		{
+			sendInLoop(buf.c_str(), buf.size());
+		}
+		else
+		{
+			loop_->runInLoop(std::bind(
+				&TcpConnection::sendInLoop,
+				shared_from_this(), //改进点
+				buf.c_str(),
+				buf.size()
+			));
+		}
+	}
+}
+
+//发送数据 应用层写的块 但是内核发送数据慢 需要把发送数据写到缓冲区
+//而且还要设置水位回调
+void TcpConnection::sendInLoop(const void *data, size_t len)
+{
+	ssize_t nwrote = 0;
+	size_t remaining = len; //没有发送完的数据
+	bool faultError = false;
+	
+	//之前调用过connection的shutdownWrite 不能在发送了
+	if(state_ == kDisconnected)
+	{
+		LOG_ERROR("disconnected, give up writing \n");
+		return;
+	}
+	
+	//表示channel_第一次写数据而且缓冲区没用可读数据（就是待发送数据）
+	if(!channel_->isWriting() && outputBuffer_.readableBytes() == 0)
+	{
+		nwrote = ::write(channel_->fd(), data, len);
+		if(nwrote >= 0)
+		{
+			remaining = len - nwrote;
+			if(remaining == 0 && writCompleteCallback_)
+			{
+				//一次性就把数据全部完成了 所以就不用注册channel写事件监听
+				//直接调用回调就好了
+				//必须用queueInLoop异步调用，不能直接调用
+				//直接调用会导致用户在回调中send时发生无限递归栈溢出
+				loop_->queueInLoop(std::bind(writCompleteCallback_, shared_from_this()));
+			}
+		}
+		else // < 0
+		{
+			nwrote = 0;
+			if(errno != EWOULDBLOCK)//非堵塞没用数据的错误
+			{
+				LOG_ERROR("TcpConnection::sendInLoop\n");
+				if(errno == EPIPE || errno == ECONNRESET)
+				{
+					faultError = true;
+				}
+			}
+		}
+	}
+	//说明这次write 并没有把数据全部发送出去
+	//说明这次数据需要保存到缓冲区中下次在发
+	//还得注册channel的epollout事件 
+	//poller发现tcp的发送缓冲区有空间
+	//通知sock-channel 监听的读事件发送 调用handleWrite回调
+	if(!faultError && remaining >0) 
+	{
+		size_t oldLen = outputBuffer_.readableBytes();
+		if(oldLen + remaining >= highWaterMark_ 
+			&& oldLen < highWaterMark_
+			&& highWaterMarkCallback_)
+		{	
+			//超过水位线调用水位回调
+			loop_->queueInLoop(std::bind(highWaterMarkCallback_, 
+			shared_from_this(),
+			oldLen + remaining));
+		}
+		
+		
+		outputBuffer_.append(static_cast<const char*>(data) + nwrote, remaining);//////
+		if(!channel_->isWriting())
+		{
+			channel_->enableWriting();
+		}
+	}
+}
+
+void TcpConnection::connectEstablished()
+{
+	setState(kConnected);
+	channel_->tie(shared_from_this());
+	channel_->enableReading(); //向poller注册channel的读事件（epollin）  
+	//新链接建立执行回调 
+	connectionCallback_(shared_from_this());	
+}
+
+void TcpConnection::connectDestroyed()
+{
+	if(state_ ==kConnected)
+	{
+		setState(kDisconnected);
+		channel_->disableAll();
+	
+		connectionCallback_(shared_from_this());
+	}
+	channel_->remove();
+}
+
+void TcpConnection::shutdown()
+{
+	if(state_ ==kConnected)
+	{
+		setState(kDisconnecting);
+		loop_->runInLoop(std::bind(&TcpConnection::shutdownInLoop, this));
+	}
+}
+
+void TcpConnection::shutdownInLoop()
+{
+	if(!channel_->isWriting())
+	{
+		socket_->shutdownWrite();
+	}
+
+}
+

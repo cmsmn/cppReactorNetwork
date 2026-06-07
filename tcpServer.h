@@ -43,9 +43,9 @@ public:
 
 	void setConnectionCallback(const ConnectionCallback &cb)
 	{ connectionCallback_ = cb; }	
-	void SetThreadIitcallback(const ThreadInitCallback &cb)
+	void setThreadIitcallback(const ThreadInitCallback &cb)
 	{ threadInitCallback_ = cb; }
-	void SetMessageCallback(const MessageCallback &cb)
+	void setMessageCallback(const MessageCallback &cb)
 	{ messageCallback_ = cb; }
 	void setWritCompleteCallback(const WritCompleteCallback &cb)
 	{ writCompleteCallback_ = cb; }

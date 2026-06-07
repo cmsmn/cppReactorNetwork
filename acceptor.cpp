@@ -22,13 +22,13 @@ static int createNonbloocking()
 Acceptor::Acceptor(EventLoop *loop, const InetAddress &listenAddr, bool reuseport)
 	:loop_(loop)
 	,acceptSocket_(createNonbloocking())
-	,acceptChannel_(loop,acceptSocket_.fd())
+	,acceptChannel_(loop, acceptSocket_.jj;fd())
 	,listening_(false)
 {
 	acceptSocket_.setReuseAddr(true);
 	acceptSocket_.setReusePort(true);
 	acceptSocket_.bindAddress(listenAddr);
-	//有新的链接要执行一个回调将cfd封装成channel然后唤醒subloop将封装的cfd传给sub
+	//有新的链接要执行这一个回调将cfd封装成channel然后唤醒subloop将封装的cfd传给sub
 	acceptChannel_.setReadCallback(std::bind(&Acceptor::handleRead, this));
 }
 

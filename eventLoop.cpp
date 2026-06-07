@@ -83,9 +83,10 @@ void  EventLoop::loop()
 	assert(isInloopThread());
 	looping_ = true;;
 	quit_ = false;
-	LOG_INFO("EventLoop %p start looping \n", this);
+	LOG_INFO("EventLoop %p start looping threadid %d\n", this, threadId_);
 	while(!quit_)
 	{
+		LOG_INFO("looping \n");
 		activeChannels_.clear();
 		pollReturnTime_ = poller_->poll(KPollTimeMs, &activeChannels_);
 		for(std::vector<Channel*>::iterator it = activeChannels_.begin();

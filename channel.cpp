@@ -10,7 +10,7 @@ const int Channel::kWriteEvent = POLLOUT;
 const int Channel::kReadEvent = POLLIN | POLLPRI;
 
 Channel::Channel(EventLoop *loop, int fd)
-	:loop_(loop_)
+	:loop_(loop)
 	,fd_(fd)
 	,events_(0)
 	,revents_(0)

@@ -12,9 +12,13 @@ public:
 	
 	explicit InetAddress(uint16_t port = 0);
 	InetAddress(const std::string &ip, uint16_t port);	
+	explicit InetAddress(const struct sockaddr_in& addr)
+		:addr_(addr)
+	{}
 	explicit InetAddress(const std::string &ip, sockaddr_in& addr)
 		:addr_(addr)
 	{}
+
 	
 	const struct sockaddr* getSockAddr() const 
 	{

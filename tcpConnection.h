@@ -58,6 +58,12 @@ public:
 	{ return &inputBuffer_; }
 	Buffer outputBuffer()
 	{ return outputBuffer_; }
+	
+
+	void send(const std::string &buf);
+
+
+
 
 	//连接建立
 	void connectEstablished();
@@ -72,7 +78,8 @@ private:
 	void handleClose();
 	void handleError();	
 	
-	void sendInLoop(const void *message, size_t len);
+	void sendInLoop(const void *data, size_t len);
+
 	void setState(StateE s){ state_ = s; }
 	void shutdownInLoop();
 
@@ -96,9 +103,8 @@ private:
 
 	size_t highWaterMark_;
 
-	Buffer inputBuffer_;
-	Buffer outputBuffer_;
-	
+	Buffer inputBuffer_; //接受缓冲区
+	Buffer outputBuffer_; //发送数据缓冲区
 	
 };
 
