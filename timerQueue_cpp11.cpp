@@ -192,8 +192,16 @@ void TimerQueue::reset(const std::vector<Entry> &expired, Timestamp now)
 			//这里在性能瓶颈时有优化点
 			delete it.second; //还是智能释放这一块
 		}
-		
 	}
+	if(!timers_.empty())
+	{                   
+		nextExpire = timers_.begin()->second->expiration();     
+        }   
+                                    
+	if(nextExpire.valid())
+	{                   
+		resetTimerfd(timerfd_, nextExpire);
+	}  
 }
 
 bool TimerQueue::insert(Timer* timer)
