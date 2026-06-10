@@ -7,8 +7,8 @@
 //只有一个对象，全局共用，线程安全，不会重复创建！
 loger& loger::instance()
 {
-	static loger loger;
-	return loger;
+	static loger log;
+	return log;
 }
 
 void loger::setlogLevel(int level)
@@ -37,6 +37,9 @@ void loger::log(std::string msg)
 		std::cout << "[DEBUG]";
 		break;
 
+	case TRACE:
+		std::cout << "[TRACE]"; 
+	
 	default:
 		break;
 	};	

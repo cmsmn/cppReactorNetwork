@@ -2,8 +2,11 @@
 #define EVENTLOOP
 
 #include "noncopyable.h"
-#include "timestamp.h"
 #include "currentThread.h"
+#include "timestamp.h"
+#include "timerId.h"
+#include "callbacks.h"
+
 
 #include <functional>
 #include <vector>
@@ -13,6 +16,7 @@
 
 class Channel;
 class Poller;
+class TimerQueue;
 
 class EventLoop : Noncopyable
 {
@@ -34,10 +38,21 @@ public:
 	//把cb放入队列中 唤醒loop所在的线程 执行cb
 	void queueInLoop(Functor cb);
 
+
+	//timers
+	
+	TimerId runAt(Timestamp time, TimerCallback cb);
+	
+	TimerId runAfter(double delay, TimerCallback cb);
+	
+	TimerId runEvery(double interval, TimerCallback cb);
+	
+	void cancel(TimerId timerId);
+	
 	//唤醒loop所在的线程
 	void wakeup();
 	
-	//调用poller放法
+	//调用poller方法
 	void updateChannel(Channel *channel);
 	void removeChannel(Channel *channel);
 	bool hasChannel(Channel *channel);
@@ -69,6 +84,9 @@ private:
 	std::atomic<bool> callingPendingFunctors_;//标识当前loop是否有需要执行的回调操作
 	std::vector<Functor> pendingFunctors_;//存储loop需要执行的所有回调操作
 	std::mutex mutex_;//互斥锁用来保护上面的vector的线程安全操作 
+
+	//timer
+	std::unique_ptr<TimerQueue> timerQueue_;//定时器数组
 };
 
 #endif

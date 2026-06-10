@@ -1,37 +1,32 @@
 #ifndef TIMESTAMP
 #define TIMESTAMP
- 
+
+#include "copyable.h" 
+
 #include <iostream>
 #include <string>
 
-class Timestamp
+class Timestamp : public Copyable
 {
 public:
 
-	Timestamp();
+	static const int kMicroSecondsPerSecond = 1000 * 1000;
 
-	explicit Timestamp(int64_t microSecondsSinceEpoch);
+	Timestamp()
+		:microSecondsSinceEpoch_(0)
+	{}
 
-	void swap(Timestamp& that)
-  	{
-  		std::swap(microSecondsSinceEpoch_, that.microSecondsSinceEpoch_);
-  	}
+	explicit Timestamp(int64_t microSecondsSinceEpoch)
+		:microSecondsSinceEpoch_(microSecondsSinceEpoch)
+	{}
 
-	static Timestamp invalid()
-  	{
-   		return Timestamp();
-  	}
+	int64_t microSecondsSinceEpoch() const
+	{ return microSecondsSinceEpoch_; }
 
-  	static Timestamp fromUnixTime(time_t t)
-  	{
-    		return fromUnixTime(t, 0);
-  	}
+	time_t secondsSineceEpoch() const
+	{ return microSecondsSinceEpoch_ / kMicroSecondsPerSecond; }
 
-  	static Timestamp fromUnixTime(time_t t, int microseconds)
-  	{
-    		return Timestamp(static_cast<int64_t>(t) * kMicroSecondsPerSecond + microseconds);
-  	}
-	//返回秒
+	//返回秒Unix纪元(1970.1.1)到现在的微秒
 	static Timestamp now();
 
 	//返回字符串秒
@@ -40,8 +35,25 @@ public:
 	//字符串格式时间返回	
 	std::string toFormattedString(bool showMicroseconds) const;
 
-	static const int kMicroSecondsPerSecond = 1000 * 1000;
+	bool valid() const
+	{ return microSecondsSinceEpoch_ > 0 ;}
+
+        void swap(Timestamp& that)
+        { std::swap(microSecondsSinceEpoch_, that.microSecondsSinceEpoch_); }
+        
+        static Timestamp invalid()
+        { return Timestamp(); }
+        
+        static Timestamp fromUnixTime(time_t t)
+        { return fromUnixTime(t, 0); }
+        
+        static Timestamp fromUnixTime(time_t t, int microseconds)
+        { 
+		return Timestamp(static_cast<int64_t>(t) * kMicroSecondsPerSecond + microseconds);
+        }
+
 private:
+	//在moduo中所有的计算都用微秒但是在输出时有的会转换成秒
 	int64_t microSecondsSinceEpoch_;
 };
 
@@ -82,7 +94,7 @@ inline bool operator==(Timestamp lhs, Timestamp rhs)
 /// resolution for next 100 years.
 inline double timeDifference(Timestamp high, Timestamp low)
 {
-	int64_t = diff = high.microSecondsSinceEpoch() - low.microSecondsSinceEpoch();
+	int64_t diff = high.microSecondsSinceEpoch() - low.microSecondsSinceEpoch();
 	return static_cast<double>(diff) / Timestamp::kMicroSecondsPerSecond;
 }
 ///
@@ -93,7 +105,7 @@ inline double timeDifference(Timestamp high, Timestamp low)
 
 inline Timestamp addTime(Timestamp timestamp, double seconds)
 {
-	int64_t dalta = static_cast<int64_t>(seconds * Timestamp:;kMicroSecondsPerSecond);
+	int64_t dalta = static_cast<int64_t>(seconds * Timestamp::kMicroSecondsPerSecond);
 	return Timestamp(timestamp.microSecondsSinceEpoch() + dalta); 
 }
 

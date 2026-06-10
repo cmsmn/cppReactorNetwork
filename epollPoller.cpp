@@ -9,7 +9,6 @@
 #include <string.h>
 
 
-#define OUTPUT_DEBUG
 
 // channel未添加到poller中
 const int KNew = -1;

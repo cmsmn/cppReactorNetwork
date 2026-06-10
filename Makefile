@@ -1,6 +1,7 @@
 # 基础配置
 CXX := g++
-CXXCOMMAND := -std=c++14 -Wall -g 
+# CXXCOMMAND := -std=c++14 -Wall -g 
+CXXCOMMAND := -std=c++14 
 CXXCOMMAND += -DOUTPUT_DEBUG 
 
 

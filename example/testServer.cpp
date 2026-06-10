@@ -57,7 +57,7 @@ private:
 	{
 		std::string buf = buffer->retrieveAllAsString();
 		conn->send(buf);
-		conn->shutdown();
+		//conn->shutdown();
 	}
 
 	EventLoop *baseloop_;

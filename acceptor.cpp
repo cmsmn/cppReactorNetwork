@@ -22,7 +22,7 @@ static int createNonbloocking()
 Acceptor::Acceptor(EventLoop *loop, const InetAddress &listenAddr, bool reuseport)
 	:loop_(loop)
 	,acceptSocket_(createNonbloocking())
-	,acceptChannel_(loop, acceptSocket_.jj;fd())
+	,acceptChannel_(loop, acceptSocket_.fd())
 	,listening_(false)
 {
 	acceptSocket_.setReuseAddr(true);

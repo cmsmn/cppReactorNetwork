@@ -7,7 +7,6 @@
 #include <errno.h>
 #include <functional>
 
-#define OUTPUT_DEBUG
 
 TcpConnection::TcpConnection(EventLoop *loop,
                              const std::string &nameArg,
@@ -49,7 +48,7 @@ TcpConnection::TcpConnection(EventLoop *loop,
 TcpConnection::~TcpConnection()
 {
 	LOG_DEBUG("TcpConnection::dtor[%s] at fd=%d state=%d",
-		name_.c_str, channel_->fd(), state_.load());
+		name_.c_str(), channel_->fd(), state_.load());
 }
 
 void TcpConnection::handleRead(Timestamp receiveTime)

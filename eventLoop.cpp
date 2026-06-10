@@ -2,6 +2,7 @@
 #include "log.h"
 #include "poller.h"
 #include "channel.h"
+#include "timerQueue_cpp11.h"
 
 #include <unistd.h>
 #include <fcntl.h>
@@ -39,6 +40,7 @@ EventLoop::EventLoop()
 	,wakeupFd_(createEventfd())
 	,wakeupChannel_(new Channel(this,wakeupFd_))
 	,currentActiveChannel_(nullptr)
+	,timerQueue_(new TimerQueue(this))
 {
 	LOG_DEBUG("EventLoop created %p in thread %d \n", this, threadId_);
 	if(t_loopInThisThread)
@@ -98,11 +100,13 @@ void  EventLoop::loop()
 			// 通知channel处理事件
 			currentActiveChannel_->handleEvent(pollReturnTime_);
 		}
+		currentActiveChannel_ = nullptr;
 		//执行当前EventLoop事件需要处理的回调操作
 		//io线程就是 mainloop 收到连接 需要将链接分发给 subloop
 		//所以main需要注册一个回调cb 让sub来执行
 		doPendingFunctors();
 	}
+	LOG_INFO("108 EventLoop::loop %p stop looping \n", this);
 	looping_ = false;
 }
 
@@ -185,4 +189,59 @@ void EventLoop::doPendingFunctors()
 	}
 	callingPendingFunctors_ = false;
 }
+
+//timers
+
+TimerId EventLoop::runAt(Timestamp time, TimerCallback cb)
+{
+	return timerQueue_->addTimer(std::move(cb), time, 0.0);
+}
+
+TimerId EventLoop::runAfter(double delay, TimerCallback cb)
+{
+	Timestamp time(addTime(Timestamp::now(), delay));
+	return runAt(time, std::move(cb));	
+}
+
+TimerId EventLoop::runEvery(double interval, TimerCallback cb)
+{
+	Timestamp time(addTime(Timestamp::now(), interval));
+	return timerQueue_->addTimer(std::move(cb), time, interval);
+}
+
+void EventLoop::cancel(TimerId timerId)
+{
+	return timerQueue_->cancel(timerId);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

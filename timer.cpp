@@ -1,8 +1,8 @@
 #include "timer.h"
 
-std::atomic<int64_t> s_numCreated_;
+std::atomic<int64_t> Timer::s_numCreated_;
 
-void timer::repeat(Timestamp now)
+void Timer::restart(Timestamp now)
 {
 	if(repeat_)
 	{
@@ -10,6 +10,6 @@ void timer::repeat(Timestamp now)
 	}
 	else
 	{
-		expiration_ = Timestamp::include();
+		expiration_ = Timestamp::invalid();
 	}
 } 

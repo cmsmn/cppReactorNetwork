@@ -17,7 +17,8 @@ enum logLevel
 	INFO,
 	ERROR,
 	FATAL,
-	DEBUG
+	DEBUG,
+	TRACE
 };
 
 //输出一个日志类
@@ -98,6 +99,22 @@ T* CheckNotNull(const char* file, int line, const char* names, T* ptr)
 
 #else
 #define LOG_DEBUG(logmsgFormat, ...)
+#endif
+
+
+#ifdef OUTPUT_TRACE
+#define LOG_TRACE(logmsgFormat, ...) \
+        do\
+        {\
+               loger &loger = loger::instance();\
+               loger.setlogLevel(TRACE);\
+               char buf[1024] = {0};\
+               snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
+               loger.log(buf);\
+        }while(0)\
+ 
+#else
+#define LOG_TRACE(logmsgFormat, ...)
 #endif 
 
 #endif
