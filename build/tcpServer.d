@@ -1,21 +1,24 @@
-build/tcpServer.o: tcpServer.cpp tcpServer.h noncopyable.h \
- tcpConnection.h inetAddress.h callbacks.h buffer.h log.h acceptor.h \
- channel.h timestamp.h copyable.h socket.h eventLoopThreadPool.h \
- eventLoop.h currentThread.h timerId.h sockets.h
-tcpServer.h:
-noncopyable.h:
-tcpConnection.h:
-inetAddress.h:
-callbacks.h:
-buffer.h:
-log.h:
-acceptor.h:
-channel.h:
-timestamp.h:
-copyable.h:
-socket.h:
-eventLoopThreadPool.h:
-eventLoop.h:
-currentThread.h:
-timerId.h:
-sockets.h:
+build/tcpServer.o: coreFile/tcpServer.cpp coreFile/tcpServer.h \
+ coreFile/noncopyable.h coreFile/tcpConnection.h coreFile/inetAddress.h \
+ coreFile/callbacks.h coreFile/buffer.h coreFile/log.h \
+ coreFile/acceptor.h coreFile/channel.h coreFile/timestamp.h \
+ coreFile/copyable.h coreFile/socket.h coreFile/eventLoopThreadPool.h \
+ coreFile/eventLoop.h coreFile/currentThread.h coreFile/timerId.h \
+ coreFile/sockets.h
+coreFile/tcpServer.h:
+coreFile/noncopyable.h:
+coreFile/tcpConnection.h:
+coreFile/inetAddress.h:
+coreFile/callbacks.h:
+coreFile/buffer.h:
+coreFile/log.h:
+coreFile/acceptor.h:
+coreFile/channel.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/socket.h:
+coreFile/eventLoopThreadPool.h:
+coreFile/eventLoop.h:
+coreFile/currentThread.h:
+coreFile/timerId.h:
+coreFile/sockets.h:

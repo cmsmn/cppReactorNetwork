@@ -71,8 +71,8 @@ int main()
 	EventLoop loop;
 	InetAddress addr(4321);
 	EchoServer server(&loop, addr, "test01");
-	loop.runEvery(5.0, []{printf("[------------] this 5s %ld \n", 
-			Timestamp(Timestamp::now()).microSecondsSinceEpoch());});
+	loop.runEvery(5.0, []{printf("[Timer] this 5s %s \n", Timestamp::now().toString().c_str());});
+	loop.runEvery(10.0, []{printf("[Timer] this 10s %s \n", Timestamp::now().toString().c_str());});
 	server.start();
 	loop.loop();
 

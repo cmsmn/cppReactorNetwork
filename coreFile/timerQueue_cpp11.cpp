@@ -14,7 +14,7 @@ int createTimerfd()
 					TFD_NONBLOCK | TFD_CLOEXEC);
 	if(timerfd < 0)
 	{
-		LOG_FATAL("12 timerQueue_cpp11.h Failed in timerfd_create \n");
+		LOG_FATAL("timerQueue_cpp11.cpp Failed in timerfd_create \n");
 	}
 	return timerfd;
 }
@@ -48,7 +48,7 @@ void readTimerfd(int timerfd, Timestamp now)
 	LOG_TRACE("43 TimerQueue::handleRead()=%d at=%s \n" , howmany, now.toString());
 	if(n != sizeof(howmany))
 	{
-		LOG_DEBUG("46 TimerQueue::handleRead() reads %d bytes instead of 8 \n",
+		LOG_DEBUG("TimerQueue.cpp handleRead() reads=%d bytes instead of 8 \n",
 			n);
 	}
 }
@@ -67,7 +67,7 @@ void resetTimerfd(int timerfd, Timestamp expiration)
 	int ret = ::timerfd_settime(timerfd, 0, &newValue, &oldValue);
 	if(ret)
 	{
-		LOG_ERROR("62 TimerQueue::timerfd_settime() \n");
+		LOG_ERROR("TimerQueue.cpp timerfd_settime() \n");
 	}
 
 }
@@ -226,18 +226,3 @@ bool TimerQueue::insert(Timer* timer)
 	}
 	return earliestChanged;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

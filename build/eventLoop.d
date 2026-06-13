@@ -1,14 +1,16 @@
-build/eventLoop.o: eventLoop.cpp eventLoop.h noncopyable.h \
- currentThread.h timestamp.h copyable.h timerId.h callbacks.h log.h \
- poller.h channel.h timerQueue_cpp11.h
-eventLoop.h:
-noncopyable.h:
-currentThread.h:
-timestamp.h:
-copyable.h:
-timerId.h:
-callbacks.h:
-log.h:
-poller.h:
-channel.h:
-timerQueue_cpp11.h:
+build/eventLoop.o: coreFile/eventLoop.cpp coreFile/eventLoop.h \
+ coreFile/noncopyable.h coreFile/currentThread.h coreFile/timestamp.h \
+ coreFile/copyable.h coreFile/timerId.h coreFile/callbacks.h \
+ coreFile/log.h coreFile/poller.h coreFile/channel.h \
+ coreFile/timerQueue_cpp11.h
+coreFile/eventLoop.h:
+coreFile/noncopyable.h:
+coreFile/currentThread.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/timerId.h:
+coreFile/callbacks.h:
+coreFile/log.h:
+coreFile/poller.h:
+coreFile/channel.h:
+coreFile/timerQueue_cpp11.h:

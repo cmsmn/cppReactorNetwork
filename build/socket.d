@@ -1,8 +1,9 @@
-build/socket.o: socket.cpp socket.h timestamp.h copyable.h noncopyable.h \
- inetAddress.h log.h
-socket.h:
-timestamp.h:
-copyable.h:
-noncopyable.h:
-inetAddress.h:
-log.h:
+build/socket.o: coreFile/socket.cpp coreFile/socket.h \
+ coreFile/timestamp.h coreFile/copyable.h coreFile/noncopyable.h \
+ coreFile/inetAddress.h coreFile/log.h
+coreFile/socket.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/noncopyable.h:
+coreFile/inetAddress.h:
+coreFile/log.h:

@@ -13,7 +13,7 @@ static int createNonbloocking()
 	int sockfd = ::socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
 	if(sockfd < 0)
 	{
-		LOG_FATAL("createNonbloocking \n");
+		LOG_FATAL("Acceptorcpp createNonbloocking \n");
 	}
 	return sockfd;
 }
@@ -64,11 +64,11 @@ void Acceptor::handleRead()
 	}
 	else
 	{
-		LOG_ERROR("Acceptor::handleRead \n");
+		LOG_ERROR("Acceptor.cpp handleRead \n");
 			
 		if(errno == EMFILE)
 		{
-			LOG_ERROR("Acceptor::handleRead 文件描述符满了 \n");
+			LOG_ERROR("Acceptor.cpp handleRead 文件描述符满了 \n");
 		}
 	}
 }

@@ -30,15 +30,16 @@ void EventLoopThreadPool::start(const ThreadInitCallback &cb)
 		loops_.push_back(t->startLoop());
 		if(loops_[i] == nullptr)
 		{
-			LOG_FATAL("33 EventLoopThreadPool::start loops_[i] == nullptr \n");
+			LOG_FATAL("EventLoopThreadPool.cpp start loops_[i] == nullptr \n");
 		}
 		else
 		{
-			LOG_INFO("33 EventLoopThreadPool::start yes \n");
+			LOG_INFO("EventLoopThreadPool.cpp start yes \n");
 		}	
 	}
-	if(numThreads_ == 0)
+	if(numThreads_ == 0 && cb)
 	{
+		LOG_INFO("EventLoopThreadPool.cpp Single thread using baseloop \n");
 		cb(baseLoop_);
 	}
 }

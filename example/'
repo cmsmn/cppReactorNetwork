@@ -1,0 +1,121 @@
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=5 events=3 index=-1 
+
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=4 events=3 index=-1 
+
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=9 events=3 index=-1 
+
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=8 events=3 index=-1 
+
+[INFO]1781183532.183532 : EventLoop.cpp EventLoop=0x7ffb78ffeb80 start looping threadid=4620 
+
+[INFO]1781183532.183532 : EventLoop.cpp looping 
+
+[INFO]1781183532.183532 : EventLoopThreadPool.cpp start yes 
+
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=12 events=3 index=-1 
+
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=11 events=3 index=-1 
+
+[INFO]1781183532.183532 : EventLoop.cpp EventLoop=0x7ffb73ffeb80 start looping threadid=4621 
+
+[INFO]1781183532.183532 : EventLoop.cpp looping 
+
+[INFO]1781183532.183532 : EventLoopThreadPool.cpp start yes 
+
+[INFO]1781183532.183532 : EPollPoller.cpp updateChannel fd=6 events=3 index=-1 
+
+[INFO]1781183532.183532 : EventLoop.cpp EventLoop=0x7ffc2528efb0 start looping threadid=4619 
+
+[INFO]1781183532.183532 : EventLoop.cpp looping 
+
+[INFO]1781183537.183537 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183537.183537 
+[INFO]1781183537.183537 : EventLoop.cpp looping 
+
+[INFO]1781183542.183542 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 10s 1781183542.183542 
+[Timer] this 5s 1781183542.183542 
+[INFO]1781183542.183542 : EventLoop.cpp looping 
+
+[INFO]1781183542.183542 : EventLoop.cpp looping 
+
+[INFO]1781183542.183542 : EventLoop.cpp looping 
+
+[INFO]1781183547.183547 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183547.183547 
+[INFO]1781183547.183547 : EventLoop.cpp looping 
+
+[INFO]1781183552.183552 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 10s 1781183552.183552 
+[INFO]1781183552.183552 : EventLoop.cpp looping 
+
+[INFO]1781183552.183552 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183552.183552 
+[INFO]1781183552.183552 : EventLoop.cpp looping 
+
+[INFO]1781183552.183552 : EventLoop.cpp looping 
+
+[INFO]1781183552.183552 : EventLoop.cpp looping 
+
+[INFO]1781183557.183557 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183557.183557 
+[INFO]1781183557.183557 : EventLoop.cpp looping 
+
+[INFO]1781183562.183562 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 10s 1781183562.183562 
+[INFO]1781183562.183562 : EventLoop.cpp looping 
+
+[INFO]1781183562.183562 : EventLoop.cpp looping 
+[INFO]
+1781183562.183562 : EventLoop.cpp looping 
+
+[INFO]1781183562.183562 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183562.183562 
+[INFO]1781183562.183562 : EventLoop.cpp looping 
+
+[INFO]1781183567.183567 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183567.183567 
+[INFO]1781183567.183567 : EventLoop.cpp looping 
+
+[INFO]1781183572.183572 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 10s 1781183572.183572 
+[INFO]1781183572.183572 : EventLoop.cpp looping 
+
+[INFO][INFO]1781183572.183572 : EventLoop.cpp looping 
+1781183572.183572 : EventLoop.cpp looping 
+
+
+[INFO]1781183572.183572 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183572.183572 
+[INFO]1781183572.183572 : EventLoop.cpp looping 
+
+[INFO]1781183577.183577 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183577.183577 
+[INFO]1781183577.183577 : EventLoop.cpp looping 
+
+[INFO]1781183582.183582 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 10s 1781183582.183582 
+[INFO]1781183582.183582 : EventLoop.cpp looping 
+
+[INFO]1781183582.183582 : EventLoop.cpp looping 
+
+[INFO]1781183582.183582 : EventLoop.cpp looping 
+
+[INFO]1781183582.183582 : channel.cpp handleEvent revents=1 handleEventWithGuard 
+
+[Timer] this 5s 1781183582.183582 
+[INFO]1781183582.183582 : EventLoop.cpp looping 
+

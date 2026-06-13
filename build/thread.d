@@ -1,4 +1,5 @@
-build/thread.o: thread.cpp thread.h noncopyable.h currentThread.h
-thread.h:
-noncopyable.h:
-currentThread.h:
+build/thread.o: coreFile/thread.cpp coreFile/thread.h \
+ coreFile/noncopyable.h coreFile/currentThread.h
+coreFile/thread.h:
+coreFile/noncopyable.h:
+coreFile/currentThread.h:

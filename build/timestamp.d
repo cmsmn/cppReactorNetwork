@@ -1,3 +1,4 @@
-build/timestamp.o: timestamp.cpp timestamp.h copyable.h
-timestamp.h:
-copyable.h:
+build/timestamp.o: coreFile/timestamp.cpp coreFile/timestamp.h \
+ coreFile/copyable.h
+coreFile/timestamp.h:
+coreFile/copyable.h:

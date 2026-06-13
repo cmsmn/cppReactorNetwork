@@ -70,8 +70,8 @@ void Channel::handleEvent(Timestamp receiveTime)
 //由channel负责具体调用
 void Channel::handleEventWithGuard(Timestamp receiveTime)
 {
-	LOG_INFO("channel handleEvent revents:%d\n", revents_);	
-
+	LOG_INFO("channel.cpp handleEvent revents=%d handleEventWithGuard \n", revents_);	
+	LOG_DEBUG("channel.cpp loop=%p", loop_);
 	if((revents_ & POLLHUP) && !(revents_ & POLLIN))
 	{
 		if(closeCallback_) closeCallback_();

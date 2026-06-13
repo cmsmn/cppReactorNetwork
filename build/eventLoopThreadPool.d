@@ -1,7 +1,8 @@
-build/eventLoopThreadPool.o: eventLoopThreadPool.cpp \
- eventLoopThreadPool.h noncopyable.h eventLoopThread.h thread.h log.h
-eventLoopThreadPool.h:
-noncopyable.h:
-eventLoopThread.h:
-thread.h:
-log.h:
+build/eventLoopThreadPool.o: coreFile/eventLoopThreadPool.cpp \
+ coreFile/eventLoopThreadPool.h coreFile/noncopyable.h \
+ coreFile/eventLoopThread.h coreFile/thread.h coreFile/log.h
+coreFile/eventLoopThreadPool.h:
+coreFile/noncopyable.h:
+coreFile/eventLoopThread.h:
+coreFile/thread.h:
+coreFile/log.h:

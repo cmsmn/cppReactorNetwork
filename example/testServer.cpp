@@ -39,13 +39,13 @@ private:
 	{
 		if(conn->connected())
 		{
-			LOG_INFO("conn UP : [%s -> %s]  state:online \n",
+			LOG_INFO("class EchoServer conn UP : [%s -> %s]  state:online \n",
 			conn->peerAddress().toIpPort().c_str(),
 			conn->localAddress().toIpPort().c_str());
 		}
 		else
 		{
-			LOG_INFO("conn UP : [%s -> %s]  state:offline \n",
+			LOG_INFO("class EchoServer conn UP : [%s -> %s]  state:offline \n",
                         conn->peerAddress().toIpPort().c_str(),
                         conn->localAddress().toIpPort().c_str());
   

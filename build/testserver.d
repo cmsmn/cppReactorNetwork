@@ -1,1 +1,1 @@
-build/testserver.o: testserver.cpp
+build/testserver.o: coreFile/testserver.cpp

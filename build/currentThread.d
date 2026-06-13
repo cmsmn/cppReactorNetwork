@@ -1,2 +1,3 @@
-build/currentThread.o: currentThread.cpp currentThread.h
-currentThread.h:
+build/currentThread.o: coreFile/currentThread.cpp \
+ coreFile/currentThread.h
+coreFile/currentThread.h:

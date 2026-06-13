@@ -1,7 +1,7 @@
-build/timer.o: timer.cpp timer.h noncopyable.h callbacks.h timestamp.h \
- copyable.h
-timer.h:
-noncopyable.h:
-callbacks.h:
-timestamp.h:
-copyable.h:
+build/timer.o: coreFile/timer.cpp coreFile/timer.h coreFile/noncopyable.h \
+ coreFile/callbacks.h coreFile/timestamp.h coreFile/copyable.h
+coreFile/timer.h:
+coreFile/noncopyable.h:
+coreFile/callbacks.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:

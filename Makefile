@@ -1,17 +1,18 @@
 # 基础配置
 CXX := g++
 # CXXCOMMAND := -std=c++14 -Wall -g 
-CXXCOMMAND := -std=c++14 
-CXXCOMMAND += -DOUTPUT_DEBUG 
+CXXCOMMAND := -std=c++14
+#CXXCOMMAND += -DOUTPUT_DEBUG 
 
 
 #目录定义
 BUILD = build
 LIB = lib
 LIBNAME = myMuduo
+CPPFILEPATH = ./coreFile/
 
-SRCS := $(wildcard ./*.cpp)
-OBJS := $(patsubst ./%.cpp, $(BUILD)/%.o, $(SRCS))
+SRCS := $(wildcard $(CPPFILEPATH)*cpp)
+OBJS := $(patsubst %.o, $(BUILD)/%.o, $(notdir $(SRCS:.cpp=.o)))
 STATLIB := $(LIB)/statbil$(LIBNAME).a 
 
 #all最终目的为实现这个目的
@@ -24,7 +25,7 @@ $(BUILD):
 $(LIB):
 	mkdir -p $@
 
-$(BUILD)/%.o: ./%.cpp | $(BUILD)
+$(BUILD)/%.o: $(CPPFILEPATH)%.cpp | $(BUILD)
 	$(CXX) $(CXXCOMMAND) -c $< -o $@ -MMD -MP
 
 $(STATLIB): $(OBJS) | $(LIB)

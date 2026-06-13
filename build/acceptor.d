@@ -1,10 +1,12 @@
-build/acceptor.o: acceptor.cpp acceptor.h noncopyable.h channel.h \
- timestamp.h copyable.h socket.h log.h inetAddress.h
-acceptor.h:
-noncopyable.h:
-channel.h:
-timestamp.h:
-copyable.h:
-socket.h:
-log.h:
-inetAddress.h:
+build/acceptor.o: coreFile/acceptor.cpp coreFile/acceptor.h \
+ coreFile/noncopyable.h coreFile/channel.h coreFile/timestamp.h \
+ coreFile/copyable.h coreFile/socket.h coreFile/log.h \
+ coreFile/inetAddress.h
+coreFile/acceptor.h:
+coreFile/noncopyable.h:
+coreFile/channel.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/socket.h:
+coreFile/log.h:
+coreFile/inetAddress.h:

@@ -1,9 +1,10 @@
-build/epollPoller.o: epollPoller.cpp epollPoller.h poller.h noncopyable.h \
- timestamp.h copyable.h log.h channel.h
-epollPoller.h:
-poller.h:
-noncopyable.h:
-timestamp.h:
-copyable.h:
-log.h:
-channel.h:
+build/epollPoller.o: coreFile/epollPoller.cpp coreFile/epollPoller.h \
+ coreFile/poller.h coreFile/noncopyable.h coreFile/timestamp.h \
+ coreFile/copyable.h coreFile/log.h coreFile/channel.h
+coreFile/epollPoller.h:
+coreFile/poller.h:
+coreFile/noncopyable.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/log.h:
+coreFile/channel.h:

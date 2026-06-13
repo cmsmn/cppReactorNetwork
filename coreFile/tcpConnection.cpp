@@ -39,7 +39,7 @@ TcpConnection::TcpConnection(EventLoop *loop,
 	channel_->setErrorCallback(
 		std::bind(&TcpConnection::handleError, this));
 
-	LOG_DEBUG(" TcpConnection::ctor['%s'] at fd='%d' \n",
+	LOG_DEBUG("TcpConnection.cpp ctor[%s] at fd=%d \n",
 		name_.c_str(), sockfd);
 
 	socket_->setKeepAlive(true);
@@ -47,7 +47,7 @@ TcpConnection::TcpConnection(EventLoop *loop,
 
 TcpConnection::~TcpConnection()
 {
-	LOG_DEBUG("TcpConnection::dtor[%s] at fd=%d state=%d",
+	LOG_DEBUG("TcpConnection.cpp dtor[%s] at fd=%d state=%d",
 		name_.c_str(), channel_->fd(), state_.load());
 }
 
@@ -67,7 +67,7 @@ void TcpConnection::handleRead(Timestamp receiveTime)
 	else
 	{
 		errno = savedErrno;
-		LOG_ERROR("TcpConnection::handleRead Errno=%d \n", errno);
+		LOG_ERROR("TcpConnection.cpp handleRead Errno=%d \n", errno);
 		handleError();
 	}
 }
@@ -98,19 +98,19 @@ void TcpConnection::handleWrite()
 		}
 		else
 		{
-			 LOG_ERROR("TcpConnection::handleWrite \n");
+			 LOG_ERROR("TcpConnection.cpp handleWrite \n");
 		}
 	}
 	else
 	{
-		LOG_ERROR("TcpConnection::handleWrite Connection fd = %d is down, no more writing \n", 
+		LOG_ERROR("TcpConnection.cpp handleWrite Connection fd=%d is down, no more writing \n", 
 			channel_->fd());
 	}
 }
 
 void TcpConnection::handleClose()
 {
-	LOG_INFO("fd=%d state=%d", channel_->fd(), state_.load());
+	LOG_INFO("TcpConnection.cpp fd=%d state=%d", channel_->fd(), state_.load());
 	setState(kDisconnected);
 	channel_->disableAll();
 	
@@ -133,7 +133,7 @@ void TcpConnection::handleError()
 	{
 		err = optval;
 	}
-	LOG_ERROR("TcpConnection::handleError [%s] - SO_ERROR = %d",
+	LOG_ERROR("TcpConnection.cpp handleError [%s] SO_ERROR=%d",
                         name_.c_str(), err);
 }
 
@@ -169,7 +169,7 @@ void TcpConnection::sendInLoop(const void *data, size_t len)
 	//之前调用过connection的shutdownWrite 不能在发送了
 	if(state_ == kDisconnected)
 	{
-		LOG_ERROR("disconnected, give up writing \n");
+		LOG_ERROR("TcpConnection.cpp disconnected, give up writing \n");
 		return;
 	}
 	
@@ -194,7 +194,7 @@ void TcpConnection::sendInLoop(const void *data, size_t len)
 			nwrote = 0;
 			if(errno != EWOULDBLOCK)//非堵塞没用数据的错误
 			{
-				LOG_ERROR("TcpConnection::sendInLoop\n");
+				LOG_ERROR("TcpConnection.cpp sendInLoop\n");
 				if(errno == EPIPE || errno == ECONNRESET)
 				{
 					faultError = true;

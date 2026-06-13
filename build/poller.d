@@ -1,7 +1,8 @@
-build/poller.o: poller.cpp poller.h noncopyable.h timestamp.h copyable.h \
- channel.h
-poller.h:
-noncopyable.h:
-timestamp.h:
-copyable.h:
-channel.h:
+build/poller.o: coreFile/poller.cpp coreFile/poller.h \
+ coreFile/noncopyable.h coreFile/timestamp.h coreFile/copyable.h \
+ coreFile/channel.h
+coreFile/poller.h:
+coreFile/noncopyable.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/channel.h:

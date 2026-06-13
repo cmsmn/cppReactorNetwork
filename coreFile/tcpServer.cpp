@@ -30,7 +30,7 @@ TcpServer::TcpServer(EventLoop *loop, const InetAddress &listenAddr,
 
 TcpServer::~TcpServer()
 {
-	LOG_FATAL("TcpServer::~TcpServer [%s] destructing \n", name_.c_str());
+	LOG_FATAL("TcpServer.cpp ~TcpServer [%s] destructing \n", name_.c_str());
 
 	for(auto &item : connections_)
 	{
@@ -52,6 +52,7 @@ void TcpServer::start()
 {
 	if(started_++ == 0) //防止一个TcpServer对象被启动多次
 	{
+		LOG_TRACE("TcpServer.cpp Start \n");
 		threadPool_->start(threadInitCallback_); //启动底层线程池
 		loop_->runInLoop(std::bind(&Acceptor::listen, acceptor_.get())); //启动监听
 	}	
@@ -66,14 +67,14 @@ void TcpServer::newConnection(int sockefd, const InetAddress &peerAddr)
 	snprintf(buf, sizeof(buf), "-%s#%d", ipPort_.c_str(), nextConnId_);
 	++nextConnId_;
 	const std::string connName = name_ + buf;
-	LOG_INFO("Tcpserver::newConnection [%s] -new connection [%s] from [%s]",
+	LOG_INFO("Tcpserver.cpp newConnection [%s] -new connection [%s] from [%s]",
 		name_.c_str(), connName.c_str(), peerAddr.toIpPort().c_str());
 
 	InetAddress localAddr(Sockets::getLocalAddr(sockefd));
 	
 	if(ioLoop == nullptr)
 	{
-		LOG_ERROR("76 TcpServer::newConnect ionoLoop == nullptr \n");
+		LOG_ERROR("TcpServercpp newConnect ionoLoop == nullptr \n");
 	}
 	
 	TcpConnectionPtr conn(new TcpConnection
@@ -99,7 +100,7 @@ void TcpServer::removeConnection(const TcpConnectionPtr &conn)
 
 void TcpServer::removeConnectionInLoop(const TcpConnectionPtr &conn)
 {
-	LOG_INFO("TcpServer::removeConnectionInLoop [%s] -connection [%s]",
+	LOG_INFO("TcpServer.cpp removeConnectionInLoop [%s] -connection [%s]",
 		name_.c_str(), conn->name().c_str());
 	
 	//从map上删除

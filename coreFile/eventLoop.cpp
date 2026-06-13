@@ -24,7 +24,7 @@ int createEventfd()
 	if(evtfd < 0)
 	{
 		int err = errno;
-		LOG_FATAL("eventfd error:%d \n", err);
+		LOG_ERROR("EventLoop.cpp eventfd error:%d \n", err);
 
 	}
 	return evtfd;
@@ -42,10 +42,10 @@ EventLoop::EventLoop()
 	,currentActiveChannel_(nullptr)
 	,timerQueue_(new TimerQueue(this))
 {
-	LOG_DEBUG("EventLoop created %p in thread %d \n", this, threadId_);
+	LOG_DEBUG("EventLoop.cpp created=%p in thread=%d \n", this, threadId_);
 	if(t_loopInThisThread)
 	{
-		LOG_FATAL("Another EventLoop %p exists in this thread %d \n"
+		LOG_FATAL("EventLoop.cpp Another EventLoop=%p exists in this thread=%d \n"
 			, t_loopInThisThread, threadId_);
 	}
 	else
@@ -61,7 +61,7 @@ EventLoop::EventLoop()
 
 EventLoop::~EventLoop()
 {
-	LOG_DEBUG("EventLoop %p of thread  %d destructs in thread %d"
+	LOG_DEBUG("EventLoop.cpp EventLoop=%p of thread=%d destructs in thread=%d"
 		, this, threadId_, CurrentThread::tid());
 	wakeupChannel_->disableAll();
 	wakeupChannel_->remove();
@@ -75,7 +75,7 @@ void EventLoop::handleRead()
 	ssize_t n = ::read(wakeupFd_, &one, sizeof(one));
 	if(n != sizeof(one))
 	{
-		LOG_ERROR("EventLoop::handleRead() reads %d bytes instead of 8 \n", n);
+		LOG_ERROR("EventLoop.cpp handleRead() reads=%d bytes instead of 8 \n", n);
 	}
 }
 
@@ -85,10 +85,10 @@ void  EventLoop::loop()
 	assert(isInloopThread());
 	looping_ = true;;
 	quit_ = false;
-	LOG_INFO("EventLoop %p start looping threadid %d\n", this, threadId_);
+	LOG_INFO("EventLoop.cpp EventLoop=%p start looping threadid=%d \n", this, threadId_);
 	while(!quit_)
 	{
-		LOG_INFO("looping \n");
+		LOG_INFO("EventLoop.cpp looping \n");
 		activeChannels_.clear();
 		pollReturnTime_ = poller_->poll(KPollTimeMs, &activeChannels_);
 		for(std::vector<Channel*>::iterator it = activeChannels_.begin();
@@ -106,7 +106,7 @@ void  EventLoop::loop()
 		//所以main需要注册一个回调cb 让sub来执行
 		doPendingFunctors();
 	}
-	LOG_INFO("108 EventLoop::loop %p stop looping \n", this);
+	LOG_INFO("EventLoop.cpp loop=%p stop looping \n", this);
 	looping_ = false;
 }
 
@@ -154,7 +154,7 @@ void EventLoop::wakeup()
 	ssize_t n = ::write(wakeupFd_, &one, sizeof(one));
 	if(n != sizeof(one))
 	{
-		 LOG_ERROR("EventLoop::wakeup() writes  %d bytes instead of 8 \n", n);
+		 LOG_ERROR("EventLoop.cpp wakeup() writes=%d bytes instead of 8 \n", n);
 	}
 }
 
@@ -181,7 +181,7 @@ void EventLoop::doPendingFunctors()
 		std::unique_lock<std::mutex> lock(mutex_);
 		functors.swap(pendingFunctors_);
 	}
-	
+	LOG_TRACE("EventLoop.cpp doPendingFunctors doing loop=%p \n", this);
 	for(std::vector<Functor>::iterator it = functors.begin();
 		it != functors.end(); ++it)
 	{

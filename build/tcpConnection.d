@@ -1,16 +1,19 @@
-build/tcpConnection.o: tcpConnection.cpp tcpConnection.h noncopyable.h \
- inetAddress.h callbacks.h buffer.h channel.h timestamp.h copyable.h \
- log.h socket.h eventLoop.h currentThread.h timerId.h
-tcpConnection.h:
-noncopyable.h:
-inetAddress.h:
-callbacks.h:
-buffer.h:
-channel.h:
-timestamp.h:
-copyable.h:
-log.h:
-socket.h:
-eventLoop.h:
-currentThread.h:
-timerId.h:
+build/tcpConnection.o: coreFile/tcpConnection.cpp \
+ coreFile/tcpConnection.h coreFile/noncopyable.h coreFile/inetAddress.h \
+ coreFile/callbacks.h coreFile/buffer.h coreFile/channel.h \
+ coreFile/timestamp.h coreFile/copyable.h coreFile/log.h \
+ coreFile/socket.h coreFile/eventLoop.h coreFile/currentThread.h \
+ coreFile/timerId.h
+coreFile/tcpConnection.h:
+coreFile/noncopyable.h:
+coreFile/inetAddress.h:
+coreFile/callbacks.h:
+coreFile/buffer.h:
+coreFile/channel.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/log.h:
+coreFile/socket.h:
+coreFile/eventLoop.h:
+coreFile/currentThread.h:
+coreFile/timerId.h:

@@ -1,11 +1,13 @@
-build/channel.o: channel.cpp channel.h noncopyable.h timestamp.h \
- copyable.h log.h eventLoop.h currentThread.h timerId.h callbacks.h
-channel.h:
-noncopyable.h:
-timestamp.h:
-copyable.h:
-log.h:
-eventLoop.h:
-currentThread.h:
-timerId.h:
-callbacks.h:
+build/channel.o: coreFile/channel.cpp coreFile/channel.h \
+ coreFile/noncopyable.h coreFile/timestamp.h coreFile/copyable.h \
+ coreFile/log.h coreFile/eventLoop.h coreFile/currentThread.h \
+ coreFile/timerId.h coreFile/callbacks.h
+coreFile/channel.h:
+coreFile/noncopyable.h:
+coreFile/timestamp.h:
+coreFile/copyable.h:
+coreFile/log.h:
+coreFile/eventLoop.h:
+coreFile/currentThread.h:
+coreFile/timerId.h:
+coreFile/callbacks.h:
