@@ -17,8 +17,8 @@ std::string Timestamp::toString() const
 {
 	char buf[64] = {0};
 	int64_t seconds = microSecondsSinceEpoch_ / kMicroSecondsPerSecond;
-	int64_t microseconds = microseconds % kMicroSecondsPerSecond;
-	snprintf(buf, sizeof(buf), "%" PRId64 ".%06" PRId64 "", seconds, microseconds);
+	int64_t microseconds = microSecondsSinceEpoch_ % kMicroSecondsPerSecond;
+	snprintf(buf, sizeof(buf), "%" PRId64 ".%06" PRId64 , seconds, microseconds);
 	return buf;
 }
 

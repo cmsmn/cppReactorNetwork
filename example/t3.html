@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>前端课程课时占比-饼图环形图双图并排</title>
+    <!-- 国内稳定ECharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+    <style>
+        /* 双图并排布局 */
+        .wrap {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            height: 600px;
+        }
+        /* 左右两个图表容器各占一半宽度 */
+        #pie-box, #ring-box {
+            flex: 1;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- 左侧普通饼图容器 -->
+        <div id="pie-box"></div>
+        <!-- 右侧环形图容器 -->
+        <div id="ring-box"></div>
+    </div>
+
+    <script>
+        // 统一课程数据，两张图表共用一套数据
+        const courseData = [
+            { name: 'HTML/CSS', value: 24 },
+            { name: 'JS', value: 36 },
+            { name: 'Vue', value: 20 },
+            { name: 'ECharts', value: 12 },
+            { name: 'Web后端', value: 28 }
+        ];
+
+        // 1. 初始化左侧普通饼图
+        const pieChart = echarts.init(document.getElementById('pie-box'));
+        const pieOption = {
+            title: { text: '前端课程课时占比-普通饼图', left: 'center' },
+            // 图例
+            legend: { orient: 'vertical', left: 'left', top: 'middle' },
+            // 悬浮提示框，显示名称+百分比
+            tooltip: {
+                trigger: 'item',
+                formatter: '{b}: {c}课时 ({d}%)'
+            },
+            series: [
+                {
+                    name: '课时',
+                    type: 'pie', // 普通饼图
+                    radius: '60%',
+                    data: courseData,
+                    // 扇区上直接显示百分比文字
+                    label: { show: true, formatter: '{b}\n{d}%' }
+                }
+            ]
+        };
+        pieChart.setOption(pieOption);
+
+        // 2. 初始化右侧环形图（空心饼图）
+        const ringChart = echarts.init(document.getElementById('ring-box'));
+        const ringOption = {
+            title: { text: '前端课程课时占比-环形图', left: 'center' },
+            legend: { orient: 'vertical', left: 'left', top: 'middle' },
+            tooltip: {
+                trigger: 'item',
+                formatter: '{b}: {c}课时 ({d}%)'
+            },
+            series: [
+                {
+                    name: '课时',
+                    type: 'pie',
+                    radius: ['40%', '70%'], // 内外半径，实现环形空心效果
+                    data: courseData,
+                    label: { show: true, formatter: '{b}\n{d}%' }
+                }
+            ]
+        };
+        ringChart.setOption(ringOption);
+
+        // 需求3：窗口缩放图表自适应
+        window.addEventListener('resize', () => {
+            pieChart.resize();
+            ringChart.resize();
+        });
+
+        // 需求4：点击扇区弹窗弹出课程详情
+        function bindClickEvent(chart) {
+            chart.on('click', function (params) {
+                alert(`课程名称：${params.name}\n总课时：${params.value}\n占比：${params.percent}%`);
+            })
+        }
+        bindClickEvent(pieChart);
+        bindClickEvent(ringChart);
+    </script>
+</body>
+</html>

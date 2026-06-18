@@ -1,8 +1,14 @@
 #ifndef BUFFER
 #define BUFFER
 
+#include "stringPiece.h"
+
 #include <vector>
 #include <string>
+#include <string.h>
+#include <algorithm>
+
+
 
 class Buffer 
 {
@@ -22,7 +28,7 @@ public:
 	size_t writableBytes() const //可写的长度
 	{ return buffer_.size() - writerIndex_; }
 
-	size_t prependableBytes() const //返回可读长度
+	size_t prependableBytes() const //返回头长度
 	{ return readerIndex_; }
 
 	const char* peek() const //返回可读的数据的起点位置
@@ -65,6 +71,15 @@ public:
     		return result;
   	}
 
+	//#ifdef DEBUG
+	const std::string getReadAllBufferDataToString() const
+	{
+		std::string result(peek(), readableBytes());
+		return result;
+	}
+	
+	//#eddndif
+	
 	void ensureWritableBytes(size_t len)
  	{
     		if (writableBytes() < len)
@@ -72,7 +87,12 @@ public:
       			makeSpace(len);
     		}
   	}
-
+	
+	void append(const StringPiece &str)
+	{
+		append(str.data(), str.size());
+	}	
+	
 	void append(const char* /*restrict*/ data, size_t len) //将数据添加到缓冲区
   	{
     		ensureWritableBytes(len);
@@ -84,6 +104,25 @@ public:
   	{
     		writerIndex_ += len;
   	}
+
+	const char* findCRLF() const
+	{
+		const char *crlf = std::search(peek(), beginWrite(), kCRLF, kCRLF+2);
+		return crlf == beginWrite() ? nullptr : crlf ;
+	}
+
+	const char* findCRLFOptimize() const
+	{
+		const char *crlf = static_cast<const char*>
+			(memmem(peek(), readableBytes(), kCRLF, 2));
+		return crlf == beginWrite() ? nullptr : crlf ;
+	}
+
+	void retrieveUntil(const char *end)
+	{
+		retrieve(end - peek());
+	}
+
 
 	ssize_t readFd(int fd, int* savedErrno);
 
@@ -118,6 +157,7 @@ private:
 	size_t readerIndex_;
 	size_t writerIndex_;
 
+	static const char kCRLF[];
 };
 
 

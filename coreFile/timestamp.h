@@ -33,7 +33,7 @@ public:
 	std::string toString() const;
 	
 	//字符串格式时间返回	
-	std::string toFormattedString(bool showMicroseconds) const;
+	std::string toFormattedString(bool showMicroseconds = true) const;
 
 	bool valid() const
 	{ return microSecondsSinceEpoch_ > 0 ;}

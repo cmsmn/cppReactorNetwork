@@ -17,7 +17,7 @@ public:
 	{}
 	
 	TimerId(Timer *timer, int64_t seq)
-		:timer_(timer_)
+		:timer_(timer)
 		,sequence_(seq)
 	{}
 

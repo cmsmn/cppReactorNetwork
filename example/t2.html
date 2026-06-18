@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>机房周一至周日早中晚上机人数趋势折线图</title>
+    <!-- 国内稳定CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+    <style>
+        #line-chart {
+            width: 100%;
+            height: 600px;
+        }
+    </style>
+</head>
+<body>
+    <div id="line-chart"></div>
+
+    <script>
+        // 初始化图表实例
+        const chartDom = document.getElementById('line-chart');
+        const myChart = echarts.init(chartDom);
+
+        const option = {
+            title: {
+                text: '机房周一至周日早中晚上机人数趋势'
+            },
+            // X轴：周一到周日
+            xAxis: {
+                type: 'category',
+                data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+            },
+            yAxis: {
+                type: 'value',
+                name: '上机人数'
+            },
+            // 图例：点击可切换曲线显示/隐藏
+            legend: {
+                data: ['上午场', '中午场', '下午场']
+            },
+            // 多数据悬浮提示框
+            tooltip: {
+                trigger: 'axis'
+            },
+            series: [
+                {
+                    name: '上午场',
+                    type: 'line',
+                    data: [32, 28, 35, 30, 41, 55, 62],
+                    // 圆点标记
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    // 渐变填充阴影
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(67,160,71,0.6)' },
+                            { offset: 1, color: 'rgba(67,160,71,0.05)' }
+                        ])
+                    }
+                },
+                {
+                    name: '中午场',
+                    type: 'line',
+                    data: [45, 40, 48, 43, 52, 68, 75],
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(33,150,243,0.6)' },
+                            { offset: 1, color: 'rgba(33,150,243,0.05)' }
+                        ])
+                    }
+                },
+                {
+                    name: '下午场',
+                    type: 'line',
+                    data: [58, 53, 60, 55, 69, 82, 90],
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(244,67,54,0.6)' },
+                            { offset: 1, color: 'rgba(244,67,54,0.05)' }
+                        ])
+                    }
+                }
+            ]
+        };
+
+        myChart.setOption(option);
+
+        // 需求4：窗口缩放自动适配
+        window.addEventListener('resize', () => {
+            myChart.resize();
+        })
+    </script>
+</body>
+</html>

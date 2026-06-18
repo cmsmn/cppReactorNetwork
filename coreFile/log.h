@@ -39,15 +39,23 @@ private:
 	loger(){}
 };
 
+
+#ifdef OUTPUT_INFO
+
 #define LOG_INFO(logmsgFormat, ...) \
-        do\
-        {\
+	do\
+	{\
                loger &loger = loger::instance();\
                loger.setlogLevel(INFO);\
                char buf[1024] = {0};\
                snprintf(buf, 1024, logmsgFormat, ##__VA_ARGS__);\
                loger.log(buf);\
         }while(0)\
+
+#else
+#define LOG_INFO(logmsgFormat, ...)
+#endif
+
 
 #define LOG_ERROR(logmsgFormat, ...) \
         do\

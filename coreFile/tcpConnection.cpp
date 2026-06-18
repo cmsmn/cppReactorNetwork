@@ -148,14 +148,43 @@ void TcpConnection::send(const std::string &buf)
 		}
 		else
 		{
-			loop_->runInLoop(std::bind(
-				&TcpConnection::sendInLoop,
-				shared_from_this(), //改进点
-				buf.c_str(),
-				buf.size()
-			));
+			LOG_DEBUG("TcpConnection.cpp Not my own thread sand\n");
+			void (TcpConnection::*fp)(const void *data, size_t len) 
+				= &TcpConnection::sendInLoop;
+			loop_->runInLoop(std::bind(fp,
+						shared_from_this(),
+						buf.c_str(),
+						buf.size()));
+			
 		}
 	}
+}
+
+
+void TcpConnection::send(Buffer *buf)
+{
+	if(state_ == kConnected)
+	{
+		if(loop_->isInloopThread())
+		{
+			sendInLoop(buf->peek(), buf->readableBytes());
+			buf->retrieveAll();
+		}
+		else
+		{
+			void (TcpConnection::*fp)(const StringPiece &message) 
+				= &TcpConnection::sendInLoop;
+			loop_->runInLoop(std::bind(fp, 
+						shared_from_this(), 
+						buf->retrieveAllAsString()));
+			
+		}
+	}
+}
+
+void TcpConnection::sendInLoop(const StringPiece &message)
+{
+	sendInLoop(message.data(), message.size());
 }
 
 //发送数据 应用层写的块 但是内核发送数据慢 需要把发送数据写到缓冲区
@@ -240,7 +269,7 @@ void TcpConnection::connectEstablished()
 
 void TcpConnection::connectDestroyed()
 {
-	if(state_ ==kConnected)
+	if(state_ == kConnected)
 	{
 		setState(kDisconnected);
 		channel_->disableAll();

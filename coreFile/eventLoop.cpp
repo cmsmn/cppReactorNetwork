@@ -34,12 +34,12 @@ int createEventfd()
 EventLoop::EventLoop()
 	:looping_(false)
 	,quit_(false)
-	,callingPendingFunctors_(false)
 	,threadId_(CurrentThread::tid())
 	,poller_(Poller::newDefaultPoller(this))
 	,wakeupFd_(createEventfd())
 	,wakeupChannel_(new Channel(this,wakeupFd_))
 	,currentActiveChannel_(nullptr)
+	,callingPendingFunctors_(false)
 	,timerQueue_(new TimerQueue(this))
 {
 	LOG_DEBUG("EventLoop.cpp created=%p in thread=%d \n", this, threadId_);
@@ -75,7 +75,7 @@ void EventLoop::handleRead()
 	ssize_t n = ::read(wakeupFd_, &one, sizeof(one));
 	if(n != sizeof(one))
 	{
-		LOG_ERROR("EventLoop.cpp handleRead() reads=%d bytes instead of 8 \n", n);
+		LOG_ERROR("EventLoop.cpp handleRead() reads=%ld bytes instead of 8 \n", n);
 	}
 }
 
@@ -154,7 +154,7 @@ void EventLoop::wakeup()
 	ssize_t n = ::write(wakeupFd_, &one, sizeof(one));
 	if(n != sizeof(one))
 	{
-		 LOG_ERROR("EventLoop.cpp wakeup() writes=%d bytes instead of 8 \n", n);
+		 LOG_ERROR("EventLoop.cpp wakeup() writes=%ld bytes instead of 8 \n", n);
 	}
 }
 

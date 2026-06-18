@@ -8,6 +8,9 @@
 #include "sockets.h"
 #include "callbacks.h"
 
+
+
+
 TcpServer::TcpServer(EventLoop *loop, const InetAddress &listenAddr,
 			const std::string &nameArg,
 			Option option)
@@ -16,10 +19,10 @@ TcpServer::TcpServer(EventLoop *loop, const InetAddress &listenAddr,
 	,name_(nameArg)
 	,acceptor_(new Acceptor(loop, listenAddr, option == kReusePort))
 	,threadPool_(new EventLoopThreadPool(loop, name_))
-	,connectionCallback_()
+	,connectionCallback_(0)
 	,messageCallback_(0)
-	,nextConnId_(1)
 	,started_(0)
+	,nextConnId_(1)
 {
 	//当有新用户连接时调用 newConnection 回调
 	acceptor_->setNewConnectionCallback(
@@ -105,6 +108,7 @@ void TcpServer::removeConnectionInLoop(const TcpConnectionPtr &conn)
 	
 	//从map上删除
 	size_t n = connections_.erase(conn->name());
+	(void)n;
 	EventLoop* ioLoop = conn->getLoop();
 	ioLoop->queueInLoop(std::bind(&TcpConnection::connectDestroyed, conn));
 }

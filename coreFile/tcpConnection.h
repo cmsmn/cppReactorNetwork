@@ -5,10 +5,13 @@
 #include "inetAddress.h"
 #include "callbacks.h"
 #include "buffer.h"
+#include "stringPiece.h"
 
 #include <memory>
 #include <string>
 #include <atomic>
+#include <any>
+
 
 class Channel;
 class EventLoop;
@@ -37,9 +40,11 @@ public:
 	bool connected() const { return state_ == kConnected; }
 	bool distributed() const { return state_ == kDisconnected; }
 
-	//发送是数据
+	//发送数据
 	void send(const void *message, int len);
-	//关闭链接(我推断是半关闭)
+
+	void send(Buffer *message);
+	//关闭链接(半关闭)
 	void shutdown();
 	
 	
@@ -62,7 +67,14 @@ public:
 
 	void send(const std::string &buf);
 
+	void setContext(const std::any &context)
+	{ context_ = context; }
+	
+	const std::any& getContext() const
+	{ return context_; }
 
+	std::any* getMutableContext()
+	{ return &context_; }
 
 
 	//连接建立
@@ -79,6 +91,7 @@ private:
 	void handleError();	
 	
 	void sendInLoop(const void *data, size_t len);
+	void sendInLoop(const StringPiece& message);
 
 	void setState(StateE s){ state_ = s; }
 	void shutdownInLoop();
@@ -105,7 +118,6 @@ private:
 
 	Buffer inputBuffer_; //接受缓冲区
 	Buffer outputBuffer_; //发送数据缓冲区
-	
+	std::any context_; // boost::any 通用类型容器 通用上下文容器
 };
-
 #endif

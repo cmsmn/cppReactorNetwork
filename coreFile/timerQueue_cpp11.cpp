@@ -218,11 +218,13 @@ bool TimerQueue::insert(Timer* timer)
 	{
 		std::pair<TimerList::iterator, bool> result 
 			= timers_.insert(Entry(when, timer));
+		(void)result;
 			
 	}
 	{
 		std::pair<ActiveTimerSet::iterator, bool> result
 			= activeTimers_.insert(ActiveTimer(timer, timer->sequence()));
+		(void)result;
 	}
 	return earliestChanged;
 }

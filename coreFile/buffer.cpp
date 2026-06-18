@@ -4,6 +4,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 
+const char Buffer::kCRLF[] = "\r\n";
 
 //从fd上读取数据 mudou只支持poller是LT水平触发模式 ET边缘触发不支持
 ssize_t Buffer::readFd(int fd, int *savedErrno)

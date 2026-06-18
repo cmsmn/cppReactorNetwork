@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ECharts综合实验：仪表盘+雷达图+热力地图</title>
+<!-- 你指定的原CDN地址 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+<!-- 备用国内CDN（原地址加载失败时，替换成这行即可）
+<script src="https://cdn.bootcdn.net/ajax/libs/echarts/6.1.0/echarts.min.js"></script>
+-->
+<style>
+body{margin:0;padding:20px;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
+section{margin-bottom:50px;border:1px solid #eee;padding:20px;border-radius:10px;}
+h2{color:#333;border-left:4px solid #2277cc;padding-left:10px;font-size:20px;}
+
+/* 实验4：三个仪表盘并排 */
+.gauge-wrap{display:flex;gap:20px;width:100%;height:400px;}
+.gauge-item{flex:1;height:100%;}
+
+/* 实验5：雷达图单独容器 */
+#radar-box{width:100%;height:500px;}
+
+/* 实验6：热力地图单独容器 */
+#map-box{width:100%;height:600px;}
+</style>
+</head>
+<body>
+
+<!-- ====================== 实验4：三个仪表盘 ====================== -->
+<section>
+    <h2>实验4：仪表盘 - 三班实训完成率监控</h2>
+    <div class="gauge-wrap">
+        <div class="gauge-item" id="gauge1"></div>
+        <div class="gauge-item" id="gauge2"></div>
+        <div class="gauge-item" id="gauge3"></div>
+    </div>
+</section>
+
+<!-- ====================== 实验5：雷达图（已修复） ====================== -->
+<section>
+    <h2>实验5：雷达图 - 五大专业综合能力维度对比</h2>
+    <div id="radar-box"></div>
+</section>
+
+
+<script>
+// ============================== 【实验4 仪表盘】 ==============================
+function createGauge(domId, title, value){
+    const chart = echarts.init(document.getElementById(domId));
+    const opt = {
+        title:{text:title,left:'center'},
+        series:[{
+            type:'gauge',
+            min:0,max:100,
+            axisLine:{
+                lineStyle:{
+                    width:12,
+                    color:[
+                        [0.6, '#e53935'],
+                        [0.8, '#fdd835'],
+                        [1, '#43a047']
+                    ]
+                }
+            },
+            pointer:{shadowBlur:8,shadowColor:'rgba(0,0,0,0.3)'},
+            detail:{
+                valueAnimation:true,
+                fontSize:24,
+                formatter:'{value}%'
+            },
+            data:[{value:value,name:'完成率'}]
+        }]
+    };
+    chart.setOption(opt);
+    window.addEventListener('resize',()=>chart.resize());
+}
+createGauge('gauge1','一班实训完成率',72);
+createGauge('gauge2','二班实训完成率',55);
+createGauge('gauge3','三班实训完成率',88);
+
+
+// ============================== 【实验5 雷达图（核心修复）】 ==============================
+const radarChart = echarts.init(document.getElementById('radar-box'));
+const radarOption = {
+    title:{text:'5大专业6维度综合评分雷达图'},
+    tooltip:{trigger:'item',formatter:'{b}<br/>{a}: {c}'},
+    legend:{data:['计算机','软件工程','网络工程','大数据','人工智能'],bottom:0},
+    // 6个能力维度，顺序和下方value数组一一对应
+    radar:{
+        indicator:[
+            {name:'学习能力',max:100},
+            {name:'代码能力',max:100},
+            {name:'项目实践',max:100},
+            {name:'沟通协作',max:100},
+            {name:'创新思维',max:100},
+            {name:'抗压能力',max:100}
+        ],
+        radius:'65%'
+    },
+    series:[
+        {
+            name:'专业评分',
+            type:'radar',
+            // 每个专业作为一个独立数据项，数值统一放在value数组中
+            data:[
+                { value: [88, 92, 85, 76, 80, 84], name: '计算机', areaStyle: {opacity:0.2} },
+                { value: [85, 94, 88, 72, 78, 82], name: '软件工程', areaStyle: {opacity:0.2} },
+                { value: [79, 82, 70, 88, 75, 90], name: '网络工程', areaStyle: {opacity:0.2} },
+                { value: [90, 86, 82, 74, 86, 78], name: '大数据', areaStyle: {opacity:0.2} },
+                { value: [95, 88, 90, 70, 92, 85], name: '人工智能', areaStyle: {opacity:0.2} }
+            ]
+        }
+    ]
+};
+radarChart.setOption(radarOption);
+window.addEventListener('resize',()=>radarChart.resize());
+
+// 加分功能：点击弹窗展示专业+全维度分数
+radarChart.on('click',function(params){
+    const dim = ['学习能力','代码能力','项目实践','沟通协作','创新思维','抗压能力'];
+    let info = `专业：${params.name}\n`;
+    params.value.forEach((val,i)=>{
+        info += `${dim[i]}：${val}分\n`;
+    });
+    alert(info);
+});
+
+
+</script>
+</body>
+</html>

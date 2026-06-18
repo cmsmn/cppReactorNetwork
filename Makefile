@@ -1,8 +1,8 @@
 # 基础配置
 CXX := g++
-# CXXCOMMAND := -std=c++14 -Wall -g 
-CXXCOMMAND := -std=c++14
-#CXXCOMMAND += -DOUTPUT_DEBUG 
+CXXCOMMAND := -std=c++17 -Wall -g -O2
+#CXXCOMMAND := -std=c++17
+#CXXCOMMAND += -DOUTPUT_DEBUG -DOUTPUT_INFO 
 
 
 #目录定义
