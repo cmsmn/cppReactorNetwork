@@ -1,6 +1,0 @@
-timerQueue_cpp11.cpp: 在成员函数‘bool TimerQueue::insert(Timer*)’中:
-timerQueue_cpp11.cpp:211:36: 错误：found ‘:’ in nested-name-specifier, expected ‘::’
-  211 |                 std::pair<TimerList:iterator, bool> result
-      |                                    ^
-      |                                    ::
-make: *** [Makefile:28：build/timerQueue_cpp11.o] 错误 1
