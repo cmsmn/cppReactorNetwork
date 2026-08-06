@@ -46,7 +46,7 @@ void HttpServer::onMessage(const TcpConnectionPtr &conn,
 	HttpContext *context = std::any_cast<HttpContext>(conn->getMutableContext());
 	
 	//const std::string ret = buf->getReadAllBufferDataToString();
-	LOG_DEBUG("recv raw data \n%s", ret.c_str());	
+	//LOG_DEBUG("recv raw data \n%s", ret.c_str());	
 	
 	if(!context->parseRequest(buf, receiveTime))
 	{

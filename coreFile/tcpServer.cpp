@@ -87,7 +87,7 @@ void TcpServer::newConnection(int sockefd, const InetAddress &peerAddr)
 	//用户设置的回调
 	conn->setConnectionCallback(connectionCallback_);
 	conn->setMessageCallback(messageCallback_);
-	conn->setWritCompleteCallback(writCompleteCallback_);
+	conn->setWriteCompleteCallback(writeCompleteCallback_);
 	//设置如何关闭的回调
 	conn->setCloseCallback(
 			std::bind(&TcpServer::removeConnection, this, std::placeholders::_1));	

@@ -52,8 +52,8 @@ public:
 	{ connectionCallback_ = cb; }
 	void setMessageCallback(const MessageCallback &cb)
 	{ messageCallback_ = cb; }
-	void setWritCompleteCallback(const WritCompleteCallback &cb)
-	{ writCompleteCallback_ = cb; }
+	void setWriteCompleteCallback(const WriteCompleteCallback &cb)
+	{ writeCompleteCallback_ = cb; }
 	void setHighWaterMarkCallback(const HighWaterMarkCallback &cb, size_t highWaterMark)
 	{ highWaterMarkCallback_ = cb; highWaterMark_ = highWaterMark; }	
 	void setCloseCallback(const CloseCallback &cb)
@@ -110,7 +110,7 @@ private:
 	
 	ConnectionCallback connectionCallback_;
 	MessageCallback messageCallback_;
-	WritCompleteCallback writCompleteCallback_;
+	WriteCompleteCallback writeCompleteCallback_;
 	HighWaterMarkCallback highWaterMarkCallback_;
 	CloseCallback closeCallback_;
 

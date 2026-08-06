@@ -73,7 +73,6 @@ int main()
 	EchoServer server(&loop, addr, "test01");
 	server.start();
 	loop.loop();
-
 	
 	return 0;
 }

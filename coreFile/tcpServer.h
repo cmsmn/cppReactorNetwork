@@ -29,9 +29,10 @@ public:
 		kReusePort,
 	};
 	 
-	TcpServer(EventLoop *loop, const InetAddress &listenAddr, 
-		  const std::string &nameArg,
-		  Option option = kNoReusePort);
+	TcpServer(EventLoop *loop, 
+		const InetAddress &listenAddr, 
+		const std::string &nameArg,
+		Option option = kNoReusePort);
 	~TcpServer();
 
 	const std::string& ipPort() const { return ipPort_; }
@@ -41,14 +42,18 @@ public:
 	//设置底层subloop的个数
         void setThreadNum(int numThreads);
 
+	//设置连接建立和连接断开回调
 	void setConnectionCallback(const ConnectionCallback &cb)
-	{ connectionCallback_ = cb; }	
-	void setThreadIitcallback(const ThreadInitCallback &cb)
+	{ connectionCallback_ = cb; }
+	//设置线程建立触发回调	
+	void setThreadInitCallback(const ThreadInitCallback &cb)
 	{ threadInitCallback_ = cb; }
+	//设置消息读写事件回调
 	void setMessageCallback(const MessageCallback &cb)
 	{ messageCallback_ = cb; }
-	void setWritCompleteCallback(const WritCompleteCallback &cb)
-	{ writCompleteCallback_ = cb; }
+	//数据发送完成回调
+	void setWriteCompleteCallback(const WriteCompleteCallback &cb)
+	{ writeCompleteCallback_ = cb; }
 
 	std::shared_ptr<EventLoopThreadPool> threaPool()
 	{ return threadPool_; }
@@ -74,7 +79,7 @@ private:
 	
 	ConnectionCallback connectionCallback_; //新链接时的回调
 	MessageCallback messageCallback_; //有读写消息的回调
-	WritCompleteCallback writCompleteCallback_; //消息发完成的以后的回调
+	WriteCompleteCallback writeCompleteCallback_; //消息发完成的以后的回调
 	
 	ThreadInitCallback threadInitCallback_;// loop线程初始化的回调
 	std::atomic_int started_;

@@ -67,7 +67,7 @@ bool HttpContext::processRequestLine(const char *begin, const char *end)
 bool HttpContext::parseRequest(Buffer *buf, Timestamp receiveTime)
 {
 	//const std::string ret = buf->getReadAllBufferDataToString();     
-	LOG_DEBUG("HttpContext.cpp recv raw data \n%s", ret.c_str());
+	//LOG_DEBUG("HttpContext.cpp recv raw data \n%s", ret.c_str());
 
 	bool ok = true;
 	bool hasMore = true;

@@ -84,9 +84,9 @@ void TcpConnection::handleWrite()
 			if(outputBuffer_.readableBytes() == 0)
 			{
 				channel_->disableWriting();
-				if(writCompleteCallback_)
+				if(writeCompleteCallback_)
 				{
-					loop_->queueInLoop(std::bind(writCompleteCallback_,
+					loop_->queueInLoop(std::bind(writeCompleteCallback_,
 						 shared_from_this()));	
 				}
 				if(state_ == kDisconnecting)
@@ -209,13 +209,13 @@ void TcpConnection::sendInLoop(const void *data, size_t len)
 		if(nwrote >= 0)
 		{
 			remaining = len - nwrote;
-			if(remaining == 0 && writCompleteCallback_)
+			if(remaining == 0 && writeCompleteCallback_)
 			{
 				//一次性就把数据全部完成了 所以就不用注册channel写事件监听
 				//直接调用回调就好了
 				//必须用queueInLoop异步调用，不能直接调用
 				//直接调用会导致用户在回调中send时发生无限递归栈溢出
-				loop_->queueInLoop(std::bind(writCompleteCallback_, shared_from_this()));
+				loop_->queueInLoop(std::bind(writeCompleteCallback_, shared_from_this()));
 			}
 		}
 		else // < 0
@@ -281,7 +281,7 @@ void TcpConnection::connectDestroyed()
 
 void TcpConnection::shutdown()
 {
-	if(state_ ==kConnected)
+	if(state_ == kConnected)
 	{
 		setState(kDisconnecting);
 		loop_->runInLoop(std::bind(&TcpConnection::shutdownInLoop, this));
