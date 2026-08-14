@@ -140,6 +140,7 @@ void TcpConnection::handleError()
 
 void TcpConnection::send(const std::string &buf)
 {
+	//异步操作必须保证在执行时数据仍然有效，而最常用、最安全的方式就是让异步任务持有数据的独立副本（或通过移动转移所有权）
 	if(state_ == kConnected)
 	{
 		if(loop_->isInloopThread())
@@ -148,14 +149,24 @@ void TcpConnection::send(const std::string &buf)
 		}
 		else
 		{
-			LOG_DEBUG("TcpConnection.cpp Not my own thread sand\n");
-			void (TcpConnection::*fp)(const void *data, size_t len) 
-				= &TcpConnection::sendInLoop;
-			loop_->runInLoop(std::bind(fp,
-						shared_from_this(),
-						buf.c_str(),
-						buf.size()));
-			
+			// 仅绑定外部指针，生命周期依赖外部对象，异步后可能悬空。
+			// LOG_DEBUG("TcpConnection.cpp Not my own thread sand\n");
+			// void (TcpConnection::*fp)(const void *data, size_t len) 
+			// 	= &TcpConnection::sendInLoop;
+			// loop_->runInLoop(std::bind(fp,
+			// 			shared_from_this(),
+			// 			buf.c_str(),
+			// 			buf.size()));
+		
+			//深拷贝并通过 lambda 捕获，生命周期由闭包管理，异步后安全。
+			TcpConnectionPtr guard = shared_from_this();   // 保证对象存活
+    		std::string copy(buf);                         // 深拷贝数据
+    		loop_->runInLoop(
+				[guard, copy]() 
+				{
+    		    guard->sendInLoop(copy.data(), copy.size());
+    			}
+			);
 		}
 	}
 }

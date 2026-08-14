@@ -5,7 +5,6 @@ CXXCOMMAND := -std=c++17 -Wall -g -O2
 #CXXCOMMAND += -DOUTPUT_DEBUG
 CXXCOMMAND += -DOUTPUT_INFO
 
-
 #目录定义
 BUILD = build
 LIB = lib
@@ -35,4 +34,4 @@ $(STATLIB): $(OBJS) | $(LIB)
 -include $(BUILD)/*.d
  
 clean:
-	rm -rf $(BUILD) $(LIB)
+	rm -rf $(BUILD) $(LIB)  

@@ -88,7 +88,7 @@ void  EventLoop::loop()
 	LOG_INFO("EventLoop.cpp EventLoop=%p start looping threadid=%d \n", this, threadId_);
 	while(!quit_)
 	{
-		LOG_INFO("EventLoop.cpp looping \n");
+		//LOG_INFO("EventLoop.cpp looping \n");
 		activeChannels_.clear();
 		pollReturnTime_ = poller_->poll(KPollTimeMs, &activeChannels_);
 		for(std::vector<Channel*>::iterator it = activeChannels_.begin();
