@@ -10,6 +10,8 @@
 class Channel;
 class EventLoop;
 
+//抽象类
+//多路事件分发器的核心io复用模块
 class Poller : 	Noncopyable
 {
 public:
@@ -32,6 +34,7 @@ public:
 	//EventLoop可以通过该接口获取默认的IO复用模式的具体实现
 	static Poller* newDefaultPoller(EventLoop *loop);
 protected:
+	//key是sockfd val是fd所对应的封装的channel
 	using ChannelMap = std::unordered_map<int, Channel*>;
 	ChannelMap channels_; //当前loop管理的所有的fd封装channel
 private:

@@ -22,7 +22,7 @@ void Socket::bindAddress(const InetAddress& localaddr)
 	int ret = ::bind(sockfd_, (sockaddr*)localaddr.getSockAddr(), sizeof(sockaddr_in));
 	if(ret < 0)
 	{
-		LOG_FATAL("Socket.cpp bindAddress fail sockfd=%d \n", sockfd_);
+		LOG_FATAL("Socket::bindAddress fail sockfd=%d \n", sockfd_);
 	}
 }
 
@@ -31,7 +31,7 @@ void Socket::listen()
 	int ret = ::listen(sockfd_, SOMAXCONN);
 	if(ret < 0)
 	{
-		LOG_FATAL("Socket.cpp listen fail sockfd=%d \n", sockfd_);
+		LOG_FATAL("Socket::listen fail sockfd=%d \n", sockfd_);
 	}
 }
 
@@ -51,9 +51,10 @@ int Socket::accept(InetAddress * peeraddr)
 
 void Socket::shutdownWrite()
 {
+	//关闭socket写端、发起TCP半关闭 
 	if(::shutdown(sockfd_, SHUT_WR) < 0)
 	{
-		LOG_ERROR("Socket.cpp shutdownWrite\n");
+		LOG_ERROR("Socket::shutdownWrite\n");
 	}
 }
 

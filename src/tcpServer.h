@@ -21,18 +21,21 @@ class InetAddress;
 class TcpServer : Noncopyable
 {
 public:
+	//loop线程初始化回调
 	using ThreadInitCallback = std::function<void(EventLoop*)>;
 
 	enum Option
 	{
+		//不复用端口
 		kNoReusePort,
+		//复用端口
 		kReusePort,
 	};
 	 
 	TcpServer(EventLoop *loop, 
 		const InetAddress &listenAddr, 
 		const std::string &nameArg,
-		Option option = kNoReusePort);
+		Option option = kReusePort);
 	~TcpServer();
 
 	const std::string& ipPort() const { return ipPort_; }
@@ -40,14 +43,14 @@ public:
 	EventLoop* getLoop() const { return loop_; }
 
 	//设置底层subloop的个数
-        void setThreadNum(int numThreads);
+    void setThreadNum(int numThreads);
 
+	//设置线程初始化触发回调
+	void setThreadInitCallback(const ThreadInitCallback &cb)
+	{ threadInitCallback_ = cb; }
 	//设置连接建立和连接断开回调
 	void setConnectionCallback(const ConnectionCallback &cb)
 	{ connectionCallback_ = cb; }
-	//设置线程建立触发回调	
-	void setThreadInitCallback(const ThreadInitCallback &cb)
-	{ threadInitCallback_ = cb; }
 	//设置消息读写事件回调
 	void setMessageCallback(const MessageCallback &cb)
 	{ messageCallback_ = cb; }
@@ -62,14 +65,13 @@ public:
 	void start();	
 	
 private:
-	
+	//将新用户的连接传给tcpConnection封装管理
+	//有一个新的客户端的链接 acceptor会执行这个回调
 	void newConnection(int sockfd, const InetAddress &peerAddr);
+	//删除tcpConnectionfd对象
 	void removeConnection(const TcpConnectionPtr &conn);
 	void removeConnectionInLoop(const TcpConnectionPtr &conn);
-
-	using ConnectionMap = std::unordered_map<std::string, TcpConnectionPtr>;
 	
-
 	EventLoop *loop_; // the acceptor loop(mainloop baseloop)
 	const std::string ipPort_;
 	const std::string name_;
@@ -85,7 +87,8 @@ private:
 	std::atomic_int started_;
 	
 	int nextConnId_;
-	
+
+	using ConnectionMap = std::unordered_map<std::string, TcpConnectionPtr>;
 	ConnectionMap connections_;//保存所有的链接
 };
 #endif

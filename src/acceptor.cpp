@@ -13,7 +13,7 @@ static int createNonbloocking()
 	int sockfd = ::socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
 	if(sockfd < 0)
 	{
-		LOG_FATAL("Acceptorcpp createNonbloocking \n");
+		LOG_FATAL("Acceptorcpp::createNonbloocking fatal\n");
 	}
 	return sockfd;
 }
@@ -26,7 +26,7 @@ Acceptor::Acceptor(EventLoop *loop, const InetAddress &listenAddr, bool reusepor
 	,listening_(false)
 {
 	acceptSocket_.setReuseAddr(true);
-	acceptSocket_.setReusePort(true);
+	acceptSocket_.setReusePort(reuseport);
 	acceptSocket_.bindAddress(listenAddr);
 	//有新的链接要执行这一个回调将cfd封装成channel然后唤醒subloop将封装的cfd传给sub
 	acceptChannel_.setReadCallback(std::bind(&Acceptor::handleRead, this));
@@ -43,7 +43,7 @@ void Acceptor::listen()
 {
 	listening_ = true;
 	acceptSocket_.listen();
-	acceptChannel_.enableReading();
+	acceptChannel_.enableReading();//启用读事件关注
 }
 
 void Acceptor::handleRead()
@@ -64,11 +64,11 @@ void Acceptor::handleRead()
 	}
 	else
 	{
-		LOG_ERROR("Acceptor.cpp handleRead \n");
+		LOG_ERROR("Acceptor::handleRead \n");
 			
 		if(errno == EMFILE)
 		{
-			LOG_ERROR("Acceptor.cpp handleRead 文件描述符满了 \n");
+			LOG_ERROR("Acceptor::handleRead 文件描述符满了 \n");
 		}
 	}
 }

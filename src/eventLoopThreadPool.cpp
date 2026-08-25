@@ -20,7 +20,8 @@ EventLoopThreadPool::~EventLoopThreadPool()
 void EventLoopThreadPool::start(const ThreadInitCallback &cb)
 {
 	started_ = true;
-	for(int i =0; i < numThreads_; ++i)
+
+	for(int i = 0; i < numThreads_; ++i)
 	{
 		char buf[name_.size() + 32];
 		snprintf(buf, sizeof(buf), "%s%d", name_.c_str(), i);
@@ -28,18 +29,20 @@ void EventLoopThreadPool::start(const ThreadInitCallback &cb)
 		threads_.push_back(std::unique_ptr<EventLoopThread>(t));
 		//底层创建线程 绑定一个eventLoop 并返回loop的地址
 		loops_.push_back(t->startLoop());
+		
 		if(loops_[i] == nullptr)
 		{
-			LOG_FATAL("EventLoopThreadPool.cpp start loops_[i] == nullptr \n");
+			LOG_FATAL("EventLoopThreadPool::start loops_[i] == nullptr \n");
 		}
 		else
 		{
-			LOG_INFO("EventLoopThreadPool.cpp start yes \n");
+			LOG_INFO("EventLoopThreadPool::start yes \n");
 		}	
 	}
+
 	if(numThreads_ == 0 && cb)
 	{
-		LOG_INFO("EventLoopThreadPool.cpp Single thread using baseloop \n");
+		LOG_INFO("EventLoopThreadPool::start Single thread using baseloop \n");
 		cb(baseLoop_);
 	}
 }

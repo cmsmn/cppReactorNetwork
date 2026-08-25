@@ -86,7 +86,7 @@ private:
 	const int fd_;//poller监听的对象
 	int events_;//注册fd感兴趣的事件
 	int revents_;//poller返回具体发生的事件
-	int index_;
+	int index_;//在poller的状态
 	
 	std::weak_ptr<void> tie_;
 	bool tied_;

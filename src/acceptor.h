@@ -10,6 +10,7 @@
 class EventLoop;
 class InetAddress;
 
+
 class Acceptor :Noncopyable
 {
 public:
@@ -19,8 +20,10 @@ public:
 	Acceptor(EventLoop *loop, const InetAddress &listenAddr, bool reuseport);
 	~Acceptor();
 
-	void setNewConnectionCallback(const NewConnectionCallback &cb){ newConnectionCallback_ = cb; }
+	void setNewConnectionCallback(const NewConnectionCallback &cb){ newConnectionCallback_ = std::move(cb); }
+	//启动监听
 	void listen();
+	//返回是否在监听
 	bool listening() const { return listening_; }
 	
 

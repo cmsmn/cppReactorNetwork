@@ -21,13 +21,15 @@ const int KDeleted =2;
 
 EPollPoller::EPollPoller(EventLoop* loop)
 	:Poller(loop)
+	// epoll_create1(EPOLL_CLOEXEC) exec执行时自动关闭epollfd，防止fd泄露；fork依然会复制该fd
 	,epollfd_(::epoll_create(EPOLL_CLOEXEC))
 	,events_(kInitEventListSize)
 {
 	if(epollfd_ < 0)
 	{
+		//epoll都要创建失败直接退出程序
 		int err = errno;
-		LOG_ERROR("EPollPoller.cpp EPollPoller errno=%d epoll_createn \n",err);
+		LOG_FATAL("EPollPoller::EPollPoller errno=%d epoll_createn \n",err);
 	}
 }
 
@@ -50,18 +52,19 @@ void EPollPoller::fillActiveChannels(int numEvents,ChannelList *activeChannels) 
 Timestamp EPollPoller::poll(int timeoutMs, ChannelList *activeChannels)
 {
 
-	LOG_DEBUG("EPollPoller.cpp poll fd total count=%d \n",channels_.size());
+	LOG_DEBUG("EPollPoller::poll fd total count=%d \n",channels_.size());
 
-	int numEvents = epoll_wait(epollfd_, 
-				   &*events_.begin(), 
-				   static_cast<int>(events_.size()),
-				   timeoutMs);
+	int numEvents = epoll_wait(epollfd_
+		,events_.data()//&(*(events_.begin()))
+		,static_cast<int>(events_.size())
+		,timeoutMs);
+	
 	int savedErrno = errno;
 	Timestamp now(Timestamp::now());
 	if(numEvents > 0)
 	{
 
-		LOG_DEBUG("EPollPoller.cpp events happened numEvents=%d \n", numEvents);
+		LOG_DEBUG("EPollPoller::poll events happened numEvents=%d \n", numEvents);
 
 		fillActiveChannels(numEvents, activeChannels);
 		if(static_cast<size_t>(numEvents) == events_.size())
@@ -72,26 +75,29 @@ Timestamp EPollPoller::poll(int timeoutMs, ChannelList *activeChannels)
 	}
 	else if(numEvents == 0)
 	{
-		LOG_DEBUG("EPollPoller.cpp nothing happened \n");
+		LOG_DEBUG("EPollPoller::poll nothing happened \n");
 	}
 	else
 	{
 		if(savedErrno != EINTR)
 		{
 			errno = savedErrno;
-			LOG_ERROR("EPollPoller.cpp poll errno=%d \n", errno);
+			LOG_ERROR("EPollPoller::poll poll errno=%d \n", errno);
 		}
 	}
 	return now;
 }
 
+//updateChannel removeChannel 什么时候触发的 
+//在channel里调用eventloop在调用Poller的 up和re方法
 void EPollPoller::updateChannel(Channel *channel)
 {
 	const int index = channel->index();
 
-	LOG_INFO("EPollPoller.cpp updateChannel fd=%d events=%d index=%d \n", 
+	LOG_INFO("EPollPoller::updateChannel fd=%d events=%d index=%d \n", 
 			channel->fd(), channel->events(), index);
 
+	//判断channel的 状态未添加和删除
 	if(index == KNew || index == KDeleted)
 	{
 		int fd = channel->fd();
@@ -131,7 +137,7 @@ void EPollPoller::removeChannel(Channel *channel)
 {
 	int fd = channel->fd();
 
-	LOG_INFO("EPollPoller.cpp removeChannel fd=%d \n", fd);
+	LOG_INFO("EPollPoller::removeChannel fd=%d \n", fd);
 
 	assert(channels_.find(fd) != channels_.end());
 	assert(channels_[fd] == channel);
@@ -160,11 +166,11 @@ void EPollPoller::update(int operation, Channel* channel)
 	{
 		if(operation == EPOLL_CTL_DEL)
 		{
-			LOG_ERROR("EPollPoller.cpp epoll_ctl operation==EPOLL_CTL_DEL fd=%d", fd);
+			LOG_ERROR("EPollPoller::epoll_ctl operation==EPOLL_CTL_DEL fd=%d", fd);
 		}
 		else
 		{
-			LOG_FATAL("EPollPoller.cpp epoll_ctl Node registration epoll failed fd=%d", fd);
+			LOG_FATAL("EPollPoller::epoll_ctl Node registration epoll failed fd=%d", fd);
 		}
 	}
 }
